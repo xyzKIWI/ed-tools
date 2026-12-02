@@ -138,6 +138,8 @@ const DOWNLOADS = {
     "https://xyzkiwi.github.io/ed-tools/kmuh-consent-autocloser.zip",
   "/cxr-relabel.zip":
     "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
+  "/ncdr-auto-confirm.zip":
+    "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.0.0.zip",
 };
 
 export default {

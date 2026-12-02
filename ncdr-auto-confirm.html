@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCDR 通報清單自動確認 — 下載與安裝</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #dde4e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#edf2f0}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#B3261E;color:#fff;font-weight:700;margin-right:6px;vertical-align:-0.15em}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1><span class="mark" aria-hidden="true">危</span>NCDR 通報清單自動確認</h1>
+<p>Chrome 擴充功能：行動救護車通報系統「通報清單(NCDR)」出現<b>紅框未確認</b>的案件時（危急、OHCA、AMI、CVA、TRAUMA、大傷事件……不分標籤），自動替你按下確認，免得同一批案件要在這個頁面反覆人工確認。也可以按工具列的「危」圖示，一鍵把所有紅框點掉。</p>
+<p class="meta">版本 1.0.0 · 2026-12-03 · 附院與岡山 · 需 Chrome 120 以上</p>
+<a id="download" class="download" href="ncdr-auto-confirm.zip">下載擴充功能 ZIP</a>
+<p class="note">這個工具只替你按頁面上的確認框，<b>確認會記在當下登入的帳號</b>。危急案件仍要靠其他通知管道處理；這個頁面的提醒被自動點掉後，就不會再響。</p>
+<section class="card">
+<h2>第一次安裝</h2>
+<ol>
+<li>下載 ZIP，解壓到固定資料夾，之後保留該資料夾（Chrome 是直接從這個資料夾讀外掛的）。</li>
+<li>網址列輸入 <code>chrome://extensions</code>，開啟右上角「開發人員模式」。</li>
+<li>點「載入未封裝項目」，選擇解壓後的 <code>ncdr-auto-confirm</code> 資料夾（裡面有 <code>manifest.json</code>）。</li>
+<li>按網址列右邊的拼圖圖示，把紅色「危」釘選到工具列。</li>
+<li>打開通報清單頁（已開著就按 F5）。右下角出現有「危」字的小面板，寫著「自動確認：開啟（每 30 秒）」就是裝好了。</li>
+</ol>
+</section>
+<section class="card">
+<h2>怎麼運作</h2>
+<table>
+<tr><th>功能</th><th>說明</th></tr>
+<tr><td>自動確認（預設開啟）</td><td>每 30 秒掃描一次：清單上有紅框就按掉；沒有紅框就重新整理清單抓新案件（頁面原本是 60 秒）。一次按一筆，按完頁面會自己重新載入，再接著按下一筆。分頁放在背景也照 30 秒跑。</td></tr>
+<tr><td>立即點掉</td><td>工具列「危」→ 小視窗列出本院／岡山各有幾個紅框 → 按「立即點掉所有紅框」；或按頁面右下角面板的「立即點掉」。<b>暫停中也會執行</b>，60 秒內持續按到沒有紅框為止。</td></tr>
+<tr><td>暫停／開啟</td><td>面板或小視窗的按鈕；本院、岡山、所有分頁共用同一個開關。</td></tr>
+<tr><td>紀錄</td><td>面板顯示今天已點掉幾筆、確認成功幾筆，以及最近 8 筆（時間、標籤、救護紀錄表編號末三碼）。</td></tr>
+</table>
+<p>以下情況不會自動重新整理清單：頁面「自動更新」沒開、搜尋框裡有字、清單還在載入。</p>
+</section>
+<section class="card">
+<h2>面板上的紅色警告</h2>
+<ul>
+<li><b>認不出通報清單</b>：網頁可能改版，外掛已無法運作，請改回人工確認並通知維護者。</li>
+<li><b>清單一直沒有載入</b>：可能登入過期，請重新整理或重新登入。</li>
+<li><b>自動更新沒開</b>：外掛不會重新整理，新案件不會出現。</li>
+<li><b>有 N 筆按了 3 次仍未確認</b>：同一筆 10 分鐘內自動最多試 3 次，之後請人工檢查，或按「立即點掉」再試。</li>
+</ul>
+</section>
+<section class="card">
+<h2>注意與更新</h2>
+<ul>
+<li>通報清單頁要開著、而且是登入狀態才有作用。</li>
+<li>建議每一站只開一個通報清單分頁（本院、岡山各一個沒問題）；同站開好幾個時，面板上的紀錄可能少算。</li>
+<li>更新：替換原資料夾內容，在 <code>chrome://extensions</code> 按外掛上的重新載入，再重新整理通報清單頁。</li>
+</ul>
+<p>套件只在通報清單頁替你按確認框、重新整理清單，不儲存帳號密碼，不連任何外部網路。</p>
+</section>
+<footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
+</main>
+<script>
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/ncdr-auto-confirm/ncdr-auto-confirm-1.0.0.zip";
+</script>
+</body>
+</html>

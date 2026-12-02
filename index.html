@@ -274,6 +274,17 @@
           <a class="btn ghost" href="cxr-relabel.html">使用說明</a>
         </div>
       </div>
+      <div class="row item dl" id="ncdr-auto-confirm" data-kw="NCDR 行動救護車 救護車 通報 通報清單 危急 OHCA AMI CVA TRAUMA 大傷 紅框 確認 自動確認 警示音 高醫 岡山 Chrome extension 擴充功能 zip 下載">
+        <div class="txt">
+          <span class="name">NCDR 通報清單自動確認</span>
+          <span class="desc">行動救護車通報清單出現紅框未確認的危急案件時，每 30 秒自動替你按掉；工具列「危」圖示可一鍵點掉全部；支援本院與岡山。</span>
+          <span class="meta">v1.0.0（2026-12-03）｜Chrome 擴充功能｜需開著已登入的通報清單分頁</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://er.kiwi-ai.uk/ncdr-auto-confirm.zip">下載 .zip</a>
+          <a class="btn ghost" href="ncdr-auto-confirm.html">使用說明</a>
+        </div>
+      </div>
       <!-- gh-only:start 以下程式只在 github.io 與 er.kiwi-ai.uk 顯示；tools.kiwi-ai.uk 與 pages.dev 由 Worker 整段拿掉 -->
       <div class="row item dl" data-gh-only data-kw="同意書 數位簽名 ConsentForm 卡簽 岡山 高醫 KMUH KMUGH 60秒 1分鐘 自動關閉 exe Windows 下載">
         <div class="txt">
@@ -330,7 +341,7 @@
     劑量與診斷碼請以原始資料來源為準，使用前請自行核對；作者不對使用結果負責。
   </div>
   <p>外部資源：<a href="https://highker21.github.io/">highker21 工具與教學總站</a>（上方三個外部工具之外的完整清單：GLP-1、InBody、甲狀腺、教學投影片等）</p>
-  <p>最後更新：2026-11-23｜<a href="https://github.com/xyzKIWI/ed-tools">GitHub</a></p>
+  <p>最後更新：2026-12-03｜<a href="https://github.com/xyzKIWI/ed-tools">GitHub</a></p>
 </footer>
 
 <script>
@@ -353,6 +364,7 @@
     "https://er.kiwi-ai.uk/er-session-extension.zip": "https://xyzkiwi.github.io/ed-tools/releases/er-session-extension/er-session-extension-v0.4.3.zip",
     "https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip": "https://xyzkiwi.github.io/ed-tools/kmuh-consent-autocloser.zip",
     "https://er.kiwi-ai.uk/cxr-relabel.zip": "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
+    "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.0.0.zip",
   };
   const remap = h => ON_GITHUB ? GH[h] : (h.startsWith(KIWI) ? '/' + h.slice(KIWI.length) : undefined);
   document.querySelectorAll('a[href]').forEach(a => {
