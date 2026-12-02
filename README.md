@@ -25,7 +25,7 @@
 | 急診臨床計算機（72 個評分／公式／決策規則，9 頁） | [calc](https://github.com/xyzKIWI/calc) | <https://er.kiwi-ai.uk/calc/> | <https://xyzkiwi.github.io/calc/> |
 | 雲端藥歷整理小幫手 v1.6.0（瀏覽器擴充功能，需下載安裝） | [CloudMedicationHelper](https://github.com/xyzKIWI/CloudMedicationHelper) | <https://er.kiwi-ai.uk/medcloud.zip>（直接下載） | [Releases](https://github.com/xyzKIWI/CloudMedicationHelper/releases/latest) |
 | KMU 體系驗證碼填入 v1.5（同一個整合 ZIP：Chrome／Edge／Comet＋Safari App／Userscripts） | kmu-captcha-fill（私人原始碼） | [下載整合包](https://er.kiwi-ai.uk/kmu-captcha-fill.zip?v=1.5.0)／[Userscripts 直接安裝](https://er.kiwi-ai.uk/kmu-captcha-fill.user.js)／[使用說明](https://er.kiwi-ai.uk/kmu-captcha-fill.html) | [備用說明](https://xyzkiwi.github.io/ed-tools/kmu-captcha-fill.html) |
-| 急診滿載監控 v0.2.8（Chrome 擴充功能） | ed-overload-monitor（私人原始碼） | <https://er.kiwi-ai.uk/ed-overload-monitor.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/ed-overload-monitor.html) |
+| 急診滿載監控 v0.2.9（Chrome 擴充功能） | ed-overload-monitor（私人原始碼） | <https://er.kiwi-ai.uk/ed-overload-monitor.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/ed-overload-monitor.html) |
 | 急診病摘使用中延長時間 v0.4.3（Chrome 擴充功能） | er-session-extension | <https://er.kiwi-ai.uk/er-session-extension.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/er-session-extension.html) |
 | CXR 重新標註 v1.0.0（Chrome／Edge 擴充功能；急診清單一鍵回顧 PACS、沒開 WebPACS 分頁也能免登入接上，標註畫面可調窗寬窗位/亮度對比與骨窗肺窗等預設，AI 平台結果頁與 WebPACS 上標註胸部 X 光，附院＋岡山） | cxr-relabel（私人原始碼） | <https://er.kiwi-ai.uk/cxr-relabel.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/cxr-relabel.html) |
 | KMUH 數位簽名同意書系統自動關閉工具（Windows exe） | kmuh-consent-autocloser（私人原始碼） | <https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip>（直接下載） | [使用說明](https://er.kiwi-ai.uk/kmuh-consent-autocloser.html) |
