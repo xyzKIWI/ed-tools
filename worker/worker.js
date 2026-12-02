@@ -131,7 +131,7 @@ const DOWNLOADS = {
   "/medcloud.zip":
     "https://github.com/xyzKIWI/CloudMedicationHelper/releases/latest/download/CloudMedicationHelper.zip",
   "/ed-overload-monitor.zip":
-    "https://xyzkiwi.github.io/ed-tools/releases/ed-overload-monitor/ed-overload-monitor-chrome-0.2.4.zip",
+    "https://xyzkiwi.github.io/ed-tools/releases/ed-overload-monitor/ed-overload-monitor-chrome-0.2.7.zip",
   "/er-session-extension.zip":
     "https://xyzkiwi.github.io/ed-tools/releases/er-session-extension/er-session-extension-v0.4.3.zip",
   "/kmuh-consent-autocloser.zip":
