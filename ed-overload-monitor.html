@@ -13,7 +13,7 @@
 <a class="back" href="./#work-tools">← 回上班小工具</a>
 <h1>急診滿載監控</h1>
 <p>Chrome 擴充功能：每5分鐘（可選10分鐘）統計院內推床患者、試算空床，容量核對後提示滿載通報需求。</p>
-<p class="meta">版本0.3.0 · 2026-12-03 · 本機桌面提醒</p>
+<p class="meta">版本0.3.1 · 2026-12-03 · 本機桌面提醒</p>
 <a id="download" class="download" href="ed-overload-monitor.zip">下載 Chrome 套件 ZIP</a>
 <section class="card">
 <h2>第一次安裝</h2>
@@ -28,7 +28,7 @@
 <section class="card">
 <h2>自動更新與提醒</h2>
 <p>預設每5分鐘更新，可改10分鐘；面板顯示下次更新時間。來源分頁失效時會嘗試其他病摘分頁，所有可用分頁皆需登入時才提示重新登入。關閉面板仍會監控；Chrome需開著、病摘頁保持登入，電腦不能睡眠。</p>
-<p>「急診人數」依院內已看診名單，Z01測試資料實際出現時才排除；原生清單已排除時維持原人數。0.3.0 將預設基本容量改為 34 床（含內科 9、兒科 2、外傷 4、留觀1 9、C 5、R 2、走道 3；套用無 4 尾數配置且 C07 加床不計固定容量），新增 C ≥ 5 且 R ≥ 2 重症區滿載提醒，並採 3×2 靠右對齊床位格、各列獨立配色與重載自動補注入。</p>
+<p>「急診人數」依院內已看診名單，Z01測試資料實際出現時才排除；原生清單已排除時維持原人數。0.3.1 將預設基本容量改為 34 床（含內科 9、兒科 2、外傷 4、留觀1 9、C 5、R 2、走道 3；套用無 4 尾數配置且 C07 加床不計固定容量），重症區（C ≥ 5 且 R ≥ 2）滿載直接以紅字「重症區已滿載」標示並提供更清楚的留觀2容量明細，同時保留 3×2 靠右對齊床位格、各列獨立配色與重載自動補注入。</p>
 <p>「尚未核對・不通知」表示資料仍在更新，但尚未啟用滿載桌面提醒。核對基本容量及排除範圍後，在「監控設定」勾選「已核對基準及排除範圍」並儲存。</p>
 <p>留觀2依現場狀態手動開放／關閉。靜音30分鐘會繼續更新；暫停監控會停止查詢。</p>
 <p class="note">預設34床含內科9、兒科2、外傷4、留觀1 9、C 5（無C04，C07為加床）、R 2、走道3；A隔離及P17小床排除，留觀2全開另加5床（共39床）。C ≥ 5 且 R ≥ 2 時同步提示重症區滿載。現場床位、急救量能及正式通報由當班人員確認。</p>
@@ -42,7 +42,7 @@
 <footer>急診臨床小工具 · Chrome套件下載與安裝</footer>
 </main>
 <script>
-if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/ed-overload-monitor/ed-overload-monitor-chrome-0.3.0.zip";
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/ed-overload-monitor/ed-overload-monitor-chrome-0.3.1.zip";
 </script>
 </body>
 </html>
