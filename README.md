@@ -28,7 +28,7 @@
 | 急診滿載監控 v0.3.1（Chrome 擴充功能） | ed-overload-monitor（私人原始碼） | <https://er.kiwi-ai.uk/ed-overload-monitor.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/ed-overload-monitor.html) |
 | 急診病摘使用中延長時間 v0.4.3（Chrome 擴充功能） | er-session-extension | <https://er.kiwi-ai.uk/er-session-extension.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/er-session-extension.html) |
 | CXR 重新標註 v1.0.0（Chrome／Edge 擴充功能；急診清單一鍵回顧 PACS、沒開 WebPACS 分頁也能免登入接上，標註畫面可調窗寬窗位/亮度對比與骨窗肺窗等預設，AI 平台結果頁與 WebPACS 上標註胸部 X 光，附院＋岡山） | cxr-relabel（私人原始碼） | <https://er.kiwi-ai.uk/cxr-relabel.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/cxr-relabel.html) |
-| NCDR 通報清單自動確認 v1.0.1（Chrome 擴充功能；行動救護車通報清單紅框未確認案件每 30 秒自動確認、工具列「危」一鍵點掉，附院＋岡山） | ncdr-auto-confirm（私人原始碼） | <https://er.kiwi-ai.uk/ncdr-auto-confirm.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/ncdr-auto-confirm.html) |
+| NCDR 通報清單自動確認 v1.1.0（Chrome 擴充功能；行動救護車通報清單紅框未確認案件每 10 秒／30 秒／1 分鐘（可調）自動確認、工具列「危」一鍵點掉，附院＋岡山） | ncdr-auto-confirm（私人原始碼） | <https://er.kiwi-ai.uk/ncdr-auto-confirm.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/ncdr-auto-confirm.html) |
 | KMUH 數位簽名同意書系統自動關閉工具（Windows exe） | kmuh-consent-autocloser（私人原始碼） | <https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip>（直接下載） | [使用說明](https://er.kiwi-ai.uk/kmuh-consent-autocloser.html) |
 | 輕微外傷性顱內出血出院準則（內容來源：侯勝文醫師；含點選式快速判定） | 本 repo（`mtbi-ich-discharge.html`） | <https://er.kiwi-ai.uk/mtbi-ich-discharge.html> | <https://xyzkiwi.github.io/ed-tools/mtbi-ich-discharge.html> |
 | 高醫急診部/神經部癲癇重積檢核單（含即時劑量計算、5分鐘計時器、EMR紀錄與紙本列印） | 本 repo（`se/`） | <https://er.kiwi-ai.uk/se/> | <https://xyzkiwi.github.io/ed-tools/se/> |
