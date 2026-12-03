@@ -13,7 +13,7 @@
 <a class="back" href="./#work-tools">← 回上班小工具</a>
 <h1><span class="mark" aria-hidden="true">危</span>NCDR 通報清單自動確認</h1>
 <p>Chrome 擴充功能：行動救護車通報系統「通報清單(NCDR)」出現<b>紅框未確認</b>的案件時（危急、OHCA、AMI、CVA、TRAUMA、大傷事件……不分標籤），自動替你按下確認，免得同一批案件要在這個頁面反覆人工確認。也可以按工具列的「危」圖示，一鍵把所有紅框點掉。</p>
-<p class="meta">版本 1.0.0 · 2026-12-03 · 附院與岡山 · 需 Chrome 120 以上</p>
+<p class="meta">版本 1.0.1 · 2026-12-03 · 附院與岡山 · 需 Chrome 120 以上</p>
 <a id="download" class="download" href="ncdr-auto-confirm.zip">下載擴充功能 ZIP</a>
 <p class="note">這個工具只替你按頁面上的確認框，<b>確認會記在當下登入的帳號</b>。危急案件仍要靠其他通知管道處理；這個頁面的提醒被自動點掉後，就不會再響。</p>
 <section class="card">
@@ -33,7 +33,7 @@
 <tr><td>自動確認（預設開啟）</td><td>每 30 秒掃描一次：清單上有紅框就按掉；沒有紅框就重新整理清單抓新案件（頁面原本是 60 秒）。一次按一筆，按完頁面會自己重新載入，再接著按下一筆。分頁放在背景也照 30 秒跑。</td></tr>
 <tr><td>立即點掉</td><td>工具列「危」→ 小視窗列出本院／岡山各有幾個紅框 → 按「立即點掉所有紅框」；或按頁面右下角面板的「立即點掉」。<b>暫停中也會執行</b>，60 秒內持續按到沒有紅框為止。</td></tr>
 <tr><td>暫停／開啟</td><td>面板或小視窗的按鈕；本院、岡山、所有分頁共用同一個開關。</td></tr>
-<tr><td>紀錄</td><td>面板顯示今天已點掉幾筆、確認成功幾筆，以及最近 8 筆（時間、標籤、救護紀錄表編號末三碼）。</td></tr>
+<tr><td>紀錄</td><td>面板顯示今天已點掉幾筆、確認成功幾筆，以及最近 8 個案件，例如 <code>12/03 07:35 橋頭91 危急 …1501　✔ 已確認（07:56 自動按）</code>：前面是<b>案件本身</b>的資料傳送時間、出勤單位、標籤、救護紀錄表編號末 4 碼；括號裡才是<b>外掛按下確認的時間</b>。</td></tr>
 </table>
 <p>以下情況不會自動重新整理清單：頁面「自動更新」沒開、搜尋框裡有字、清單還在載入。</p>
 </section>
@@ -58,7 +58,7 @@
 <footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
 </main>
 <script>
-if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/ncdr-auto-confirm/ncdr-auto-confirm-1.0.0.zip";
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/ncdr-auto-confirm/ncdr-auto-confirm-1.0.1.zip";
 </script>
 </body>
 </html>
