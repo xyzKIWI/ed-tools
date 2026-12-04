@@ -277,8 +277,8 @@
       <div class="row item dl" id="ncdr-auto-confirm" data-kw="NCDR 行動救護車 救護車 通報 通報清單 危急 OHCA AMI CVA TRAUMA 大傷 紅框 確認 自動確認 警示音 高醫 岡山 Chrome extension 擴充功能 zip 下載">
         <div class="txt">
           <span class="name">NCDR 通報清單自動確認</span>
-          <span class="desc">行動救護車通報清單出現紅框未確認的危急案件時，每 30 秒（可改 10 秒或 1 分鐘）自動替你按掉；工具列「危」圖示可一鍵點掉全部；支援本院與岡山。</span>
-          <span class="meta">v1.1.0（2026-12-03）｜Chrome 擴充功能｜需開著已登入的通報清單分頁</span>
+            <span class="desc">行動救護車通報清單紅框自動確認，另有獨立自動刷新開關；掃描、刷新各可選 10 秒／30 秒／1 分鐘，也可暫停確認、只刷新清單；支援本院與岡山。</span>
+            <span class="meta">v1.1.1（2026-12-04）｜Chrome 擴充功能｜需開著已登入的通報清單分頁</span>
         </div>
         <div class="btns">
           <a class="btn primary" href="https://er.kiwi-ai.uk/ncdr-auto-confirm.zip">下載 .zip</a>
@@ -364,7 +364,7 @@
     "https://er.kiwi-ai.uk/er-session-extension.zip": "https://xyzkiwi.github.io/ed-tools/releases/er-session-extension/er-session-extension-v0.4.3.zip",
     "https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip": "https://xyzkiwi.github.io/ed-tools/kmuh-consent-autocloser.zip",
     "https://er.kiwi-ai.uk/cxr-relabel.zip": "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
-    "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.0.zip",
+    "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
   };
   const remap = h => ON_GITHUB ? GH[h] : (h.startsWith(KIWI) ? '/' + h.slice(KIWI.length) : undefined);
   document.querySelectorAll('a[href]').forEach(a => {
