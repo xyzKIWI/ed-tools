@@ -94,11 +94,31 @@
   .back-link:hover{color:#fff; text-decoration:underline;}
   .footer .std{margin-bottom:10px;}
   .footer a{color:var(--teal);}
+  /* 本頁目錄與回目錄鈕 */
+  h2{scroll-margin-top:12px;}
+  .toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:20px 0; scroll-margin-top:12px;}
+  .toc-title{font-weight:700; color:var(--navy); font-size:.95rem; margin:0 0 8px;}
+  .toc ol{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .toc a{display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1.5px solid var(--teal);
+         border-radius:99px; color:var(--teal); text-decoration:none; font-size:.88rem; line-height:1.35; background:#fff;}
+  .toc a:hover{background:var(--teal-l);}
+  .to-toc{position:fixed; right:14px; bottom:14px; z-index:50; display:inline-flex; align-items:center; justify-content:center;
+          min-height:44px; padding:0 14px; border-radius:99px; background:var(--teal); color:#fff; font-size:.88rem;
+          font-weight:700; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.2);}
+  .to-toc:hover{background:var(--navy2);}
+  .to-toc[hidden]{display:none;}
+  .wiz .hint a,.wiz .foot a{color:var(--teal);}
   @media(max-width:720px){
     .cards{grid-template-columns:1fr;} .redflags{grid-template-columns:1fr;}
     header.hero h1{font-size:1.45rem;}
+    /* 手機第一屏讓快速判定露出：縮頁首與總結框留白 */
+    header.hero{padding:18px 16px 20px;}
+    .tags{margin-top:10px; gap:6px;}
+    .tag{font-size:.75rem; padding:2px 9px;}
+    .lede{padding:14px 16px; margin:16px 0;}
   }
   @media print{
+    .toc,.to-toc,.wiz .go-btn.back{display:none!important;}
     body{background:#fff; font-size:12px;} .wrap{padding:0;}
     header.hero{background:var(--navy)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
     .card,.alert,.node,table,.rf{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
@@ -137,7 +157,7 @@
     .wiz-step{display:none; margin-top:10px;}
     .wiz-step.show{display:block;}
     .wiz-step .q{font-weight:700; color:var(--navy2); margin:6px 0 10px;}
-    .wiz .chip{display:block; width:100%; text-align:left; margin:6px 0; padding:10px 14px;
+    .wiz .chip{display:block; width:100%; min-height:48px; text-align:left; margin:8px 0; padding:10px 14px;
       background:#fff; border:1.5px solid var(--red-bd); border-radius:8px; font-size:.9rem;
       cursor:pointer; font-family:inherit; color:var(--ink); line-height:1.5;}
     .wiz .chip:hover{background:var(--red-bg);}
@@ -148,10 +168,12 @@
     .wiz .opt:hover{border-color:var(--teal); background:var(--teal-l);}
     .wiz .go-btn{display:inline-block; margin:10px 6px 0 0; padding:10px 20px; border:none;
       border-radius:8px; background:var(--teal); color:#fff; font-size:.95rem; font-weight:700;
-      cursor:pointer; font-family:inherit;}
+      cursor:pointer; font-family:inherit; min-height:44px;}
     .wiz .go-btn.gray{background:var(--muted);}
-    .wiz label.ck{display:block; margin:8px 0; font-size:.92rem; cursor:pointer;}
-    .wiz label.ck input{margin-right:8px; transform:scale(1.2);}
+    .wiz .go-btn.back{background:transparent; color:var(--teal); border:1.5px solid var(--teal);}
+    .wiz label.ck{display:block; min-height:44px; margin:8px 0; padding:10px 12px; border:1.5px solid var(--line);
+      border-radius:8px; font-size:.92rem; cursor:pointer;}
+    .wiz label.ck input{width:22px; height:22px; margin:0 8px 0 0; vertical-align:-5px; accent-color:var(--teal);}
     #wizResult{display:none; margin-top:14px;}
     #wizResult.show{display:block;}
     #wizResult .alert{margin:0 0 10px;}
@@ -160,7 +182,7 @@
   </style>
   <div class="wiz" id="wiz">
     <h2>⚡ 快速判定（點選版）</h2>
-    <p class="hint">前提：GCS 13–15 ＋ CT 已顯示外傷性顱內出血（tICH）、成人。此為下方第 6 節決策流程的互動版，點一點直接得到分級。</p>
+    <p class="hint">前提：GCS 13–15 ＋ CT 已顯示外傷性顱內出血（tICH）、成人。此為下方<a href="#s6">第 6 節</a>決策流程的互動版，點一點直接得到分級。</p>
 
     <div class="wiz-step show" id="wStep1">
       <div class="q">① 有任何高風險紅旗嗎？（點選任一項 = 直接判定 mBIG 3；全部沒有就按下方綠鈕）</div>
@@ -180,12 +202,14 @@
       <button class="opt" onclick="wizM1()">🟢 SDH／IPH <b>≤4 mm</b>，或 SAH <b>≤3 條 sulci 且 &lt;1 mm</b>（無 EDH／IVH／顱骨骨折）→ mBIG 1</button>
       <button class="opt" onclick="wizM2()">🟡 SDH／IPH <b>5–7.9 mm</b>，或 SAH 單側或 1–3 mm，或<b>非移位性</b>顱骨骨折（無 EDH／IVH／中線偏移）→ mBIG 2</button>
       <button class="opt" onclick="wizRed(null)">🔴 超出上述（≥8 mm／EDH／IVH／多型出血…）→ mBIG 3</button>
+      <button class="go-btn back" onclick="wizShow('wStep1')">← 上一步</button>
     </div>
 
     <div class="wiz-step" id="wStep3">
       <div class="q">③ mBIG 1：急診觀察 6 小時（神經學 q2h）後——神經學維持 baseline 且 GCS 回到 15？</div>
       <button class="go-btn" onclick="wizShow('wStep4')">是 →</button>
       <button class="go-btn gray" onclick="wizObsFail()">否／觀察中惡化</button>
+      <button class="go-btn back" onclick="wizShow('wStep2')">← 上一步</button>
     </div>
 
     <div class="wiz-step" id="wStep4">
@@ -193,10 +217,11 @@
       <label class="ck"><input type="checkbox" id="wCk1">有<b>可靠成人陪同</b>（口頭＋書面雙向告知返診紅旗）</label>
       <label class="ck"><input type="checkbox" id="wCk2">能安排<b>神外／創傷門診追蹤</b></label>
       <button class="go-btn" onclick="wizFinal()">判定</button>
+      <button class="go-btn back" onclick="wizShow('wStep3')">← 上一步</button>
     </div>
 
     <div id="wizResult"></div>
-    <div class="foot">互動版僅重排第 6 節流程供快速點選，完整條件、證據與抗凝 reversal 見下文各節；BIG/mBIG 為成人工具，兒童請循 PECARN。</div>
+    <div class="foot">互動版僅重排<a href="#s6">第 6 節</a>流程供快速點選，完整條件、證據與抗凝 reversal 見下文各節；BIG/mBIG 為成人工具，兒童請循 PECARN。</div>
   </div>
   <script>
     function wizHideSteps(){document.querySelectorAll('.wiz-step').forEach(function(s){s.classList.remove('show');});}
@@ -217,8 +242,31 @@
     }
   </script>
 
+  <nav class="toc" id="toc" aria-label="本頁目錄">
+    <p class="toc-title">本頁目錄</p>
+    <ol>
+      <li><a href="#s1">1 先把問題定義清楚</a></li>
+      <li><a href="#s2">2 核心工具：Brain Injury Guidelines (BIG / mBIG)</a></li>
+      <li><a href="#s3">3 可以「不住院」的具體情境</a></li>
+      <li><a href="#s4">4 絕對不能放回家的高風險特徵（= mBIG 3）</a></li>
+      <li><a href="#s5">5 抗凝／抗血小板使用者 —— 最大的陷阱族群</a></li>
+      <li><a href="#s6">6 實務決策流程</a></li>
+      <li><a href="#s7">7 各大國際指引立場對照</a></li>
+      <li><a href="#s8">8 出院前的安全網與返診衛教</a></li>
+      <li><a href="#s9">9 重點爭議與「不要踩的雷」</a></li>
+      <li><a href="#refs">📚 Reference</a></li>
+    </ol>
+  </nav>
+  <a href="#toc" class="to-toc" id="toToc" aria-label="回本頁目錄" hidden>↑ 目錄</a>
+  <script>
+    /* 捲過目錄後才顯示「↑ 目錄」，避免浮在快速判定按鈕上 */
+    (function(){var t=document.getElementById('toc'), b=document.getElementById('toToc');
+      function u(){b.hidden = t.getBoundingClientRect().bottom > 0;}
+      window.addEventListener('scroll',u,{passive:true}); u();})();
+  </script>
+
   <!-- 1 -->
-  <h2><span class="num">1</span>先把問題定義清楚</h2>
+  <h2 id="s1"><span class="num">1</span>先把問題定義清楚</h2>
   <p>「輕微外傷」指 <b>mild TBI（GCS 13–15）</b>；而教科書定義中 <b>mTBI「CT 正常」才成立</b>。一旦 CT 看到出血，嚴格說已是
   <span class="pill">complicated mild TBI</span>（複雜性輕度腦損傷）或 <b>mild traumatic intracranial hemorrhage（mild tICH）</b>。</p>
   <p>臨床上 GCS 14–15 仍有 <b>up to 15%</b> 在 CT 看得到出血，其中 <b>&lt;1%</b> 需神外介入（Tintinalli Ch257）。本主題回答的正是：<b>這群 CT 已有出血的輕傷病人，哪些低到可以不住院。</b></p>
@@ -228,7 +276,7 @@
   </div>
 
   <!-- 2 -->
-  <h2><span class="num">2</span>核心工具：Brain Injury Guidelines (BIG / mBIG)</h2>
+  <h2 id="s2"><span class="num">2</span>核心工具：Brain Injury Guidelines (BIG / mBIG)</h2>
   <p>BIG 由 <b>Joseph 等人 2014 年</b>提出，目的是讓急性照護外科醫師能在<b>不逐例會診神外</b>下安全管理 tICH，減少不必要的會診、ICU 與轉院。依<b>神經學、中毒、抗凝／抗血小板、CT 特徵</b>分三級。</p>
 
   <h3>原始 BIG 三級分類（Joseph 2014）</h3>
@@ -327,7 +375,7 @@
   <div class="alert ok"><b>📊 白話結論</b>在現代 mBIG 驗證研究（AAST、Khan、Puccio）中，<b>沒有任何 mBIG 1 病人因提早出院而需緊急神外手術</b>——這是「可以不住院」最硬的實證後盾。⚠️ 惟 Kannan 統合分析（含早期原始 BIG 版本、EDH 可在 BIG 1）pooled BIG 1 仍有 0.98% 神外介入，故 <b>BIG 1 ≠ 絕對零風險</b>，返診安全網不可省。</div>
 
   <!-- 3 -->
-  <h2><span class="num">3</span>可以「不住院」的具體情境</h2>
+  <h2 id="s3"><span class="num">3</span>可以「不住院」的具體情境</h2>
   <div class="cards">
     <div class="card g">
       <h4>① 孤立性 tSAH（iSAH）</h4>
@@ -371,7 +419,7 @@
   </div>
 
   <!-- 4 -->
-  <h2><span class="num">4</span>絕對不能放回家的高風險特徵（= mBIG 3）</h2>
+  <h2 id="s4"><span class="num">4</span>絕對不能放回家的高風險特徵（= mBIG 3）</h2>
   <div class="redflags">
     <div class="rf"><b>🚨 任何 EDH</b>　動脈性、數小時可腦疝；需手術者集中於此</div>
     <div class="rf"><b>🚨 抗凝／抗血小板</b>　ICH OR 2.6、延遲出血、CT 規則不適用</div>
@@ -384,7 +432,7 @@
   </div>
 
   <!-- 5 -->
-  <h2><span class="num">5</span>抗凝／抗血小板使用者 —— 最大的陷阱族群</h2>
+  <h2 id="s5"><span class="num">5</span>抗凝／抗血小板使用者 —— 最大的陷阱族群</h2>
   <div class="alert danger">
     <b>🚨 抗凝／抗血小板 ＋ 任何顱內出血 = 不適用「不住院」路徑</b>
     <ul style="margin:6px 0 0;">
@@ -398,7 +446,7 @@
   <p style="font-size:.92rem;">標準做法：<b>住院觀察 ≥ 24 hr、考慮 6–24 hr 追蹤 CT、依藥物 reversal</b>（warfarin→4-factor PCC＋Vit K；dabigatran→idarucizumab；Xa 抑制劑→andexanet alfa）。</p>
 
   <!-- 6 -->
-  <h2><span class="num">6</span>實務決策流程</h2>
+  <h2 id="s6"><span class="num">6</span>實務決策流程</h2>
   <div class="flow">
     <div class="node q">GCS 13–15 ＋ CT 已顯示外傷性顱內出血（tICH）</div>
     <div class="arrow">↓</div>
@@ -430,7 +478,7 @@
   </div>
 
   <!-- 7 -->
-  <h2><span class="num">7</span>各大國際指引立場對照</h2>
+  <h2 id="s7"><span class="num">7</span>各大國際指引立場對照</h2>
   <table>
     <thead><tr><th>指引／工具</th><th>用途</th><th>對「tICH 不住院」立場</th></tr></thead>
     <tbody>
@@ -444,14 +492,14 @@
   <div class="alert warn"><b>🌍 地域差異</b>美國 BIG/mBIG 較積極（支持出院）、英國 NICE 較保守（傾向收治）。差異源於神外資源可近性與訴訟文化。臨床應依<b>所在機構神外後援與追蹤可近性</b>調整門檻。</div>
 
   <!-- 8 -->
-  <h2><span class="num">8</span>出院前的安全網與返診衛教</h2>
+  <h2 id="s8"><span class="num">8</span>出院前的安全網與返診衛教</h2>
   <p>即使 mBIG 1，出院是<b>有結構的流程</b>：① 觀察 ≥ 6 hr、神經學 q2h；② 交付<b>有判斷力的成人</b>（口頭＋書面雙向告知）；③ 腦震盪衛教「Rest = splinting the brain」、階梯式 return-to-activity（每階段 24 hr 無症狀才升級，急診不下最終 return-to-play 指示）；④ 安排神外／創傷門診追蹤。</p>
   <div class="alert danger">
     <b>🚨 返診紅旗（return precautions）—— 出現任一立即回診</b>
     意識變差／叫不醒・混亂加重　|　持續或加劇頭痛・反覆嘔吐　|　抽搐・肢體無力或麻木・口齒不清・複視　|　行為異常／躁動　|　耳漏或鼻漏清澈液體（疑 CSF leak）
   </div>
 
-  <h2><span class="num">9</span>重點爭議與「不要踩的雷」</h2>
+  <h2 id="s9"><span class="num">9</span>重點爭議與「不要踩的雷」</h2>
   <ul>
     <li><b>BIG 1 ≠ 零風險</b>：仍有 ~4.7–11% 影像進展、2.1% 30 天再入院；安全網不能省。</li>
     <li><b>「影像進展」≠「臨床惡化」</b>：mBIG 1 的安全性建立在「需神外介入」這個硬終點（敏感度 100%）。</li>
