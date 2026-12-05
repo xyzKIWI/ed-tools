@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>急診輕微外傷性顱內出血：哪些病人可以不住院？</title>
+<title>輕微外傷顱內出血出院判斷｜急診臨床小工具</title>
+<meta name="theme-color" content="#16395b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316395b'/%3E%3Ctext x='16' y='22' font-size='12' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif'%3ETBI%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --navy:#16395b; --navy2:#1e4d77; --teal:#0e7490; --teal-l:#e0f2fe;
@@ -19,13 +21,15 @@
     line-height:1.7; font-size:16px;
   }
   .wrap{max-width:980px; margin:0 auto; padding:0 20px 80px;}
+  /* 全站統一頁首：深藍漸層、不黏頂、靠左，左緣對齊 .wrap 內容 */
   header.hero{
     background:linear-gradient(135deg,var(--navy),var(--navy2));
-    color:#fff; padding:46px 20px 38px; text-align:center;
+    color:#fff; padding:6px 0 16px;
   }
-  header.hero h1{font-size:1.85rem; margin:0 0 10px; line-height:1.35; font-weight:700;}
-  header.hero p.sub{font-size:1.02rem; margin:0 auto; max-width:680px; color:#cfe3f4;}
-  .tags{margin-top:18px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .hero-inner{max-width:980px; margin:0 auto; padding:0 20px; text-align:left;}
+  header.hero h1{font-size:1.5rem; margin:0; line-height:1.35; font-weight:700; color:#fff;}
+  header.hero p.sub{font-size:.9rem; margin:4px 0 0; color:#cfe3f4;}
+  .tags{margin-top:10px; display:flex; gap:8px; justify-content:flex-start; flex-wrap:wrap;}
   .tag{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); color:#fff;
        padding:4px 13px; border-radius:99px; font-size:.8rem;}
   h2{font-size:1.3rem; color:var(--navy); margin:44px 0 14px; padding-bottom:8px;
@@ -90,8 +94,11 @@
   .kb{background:#f1f5f9; border:1px dashed #94a3b8; border-radius:8px; padding:12px 16px; font-size:.85rem; color:#475569; margin:14px 0;}
   .kb b{color:var(--navy);}
   /* 回入口連結（相對路徑：er.kiwi-ai.uk／pages.dev 回站根，github.io 回 /ed-tools/） */
-  .back-link{display:inline-flex; align-items:center; min-height:44px; margin-bottom:6px; color:#93c5fd; font-size:.9rem; text-decoration:none;}
-  .back-link:hover{color:#fff; text-decoration:underline;}
+  .back-home{display:inline-flex; align-items:center; min-height:44px; color:#bae6fd; font-size:.875rem; text-decoration:none;}
+  .back-home:hover{text-decoration:underline;}
+  .back-home:focus-visible{outline:2px solid #7dd3fc; outline-offset:2px; border-radius:4px;}
+  /* 桌機閱讀：說明段落與條列限制行長（表格內不限） */
+  .wrap p:not(td p,th p), .wrap li:not(td li,th li){max-width:42em;}
   .footer .std{margin-bottom:10px;}
   .footer a{color:var(--teal);}
   /* 本頁目錄與回目錄鈕 */
@@ -110,13 +117,13 @@
   .wiz .hint a,.wiz .foot a{color:var(--teal);}
   @media(max-width:720px){
     .cards{grid-template-columns:1fr;} .redflags{grid-template-columns:1fr;}
-    header.hero h1{font-size:1.45rem;}
     /* 手機第一屏讓快速判定露出：縮頁首與總結框留白 */
-    header.hero{padding:18px 16px 20px;}
+    header.hero{padding:6px 0 14px;}
     .tags{margin-top:10px; gap:6px;}
     .tag{font-size:.75rem; padding:2px 9px;}
     .lede{padding:14px 16px; margin:16px 0;}
   }
+  @media(max-width:680px){header.hero h1{font-size:1.25rem;}}
   @media print{
     .toc,.to-toc,.wiz .go-btn.back{display:none!important;}
     body{background:#fff; font-size:12px;} .wrap{padding:0;}
@@ -128,7 +135,8 @@
 </head>
 <body>
 <header class="hero">
-  <a href="./" class="back-link">← 急診臨床小工具</a>
+  <div class="hero-inner">
+  <a href="./" class="back-home" id="back-home">← 急診臨床小工具</a>
   <h1>急診輕微外傷性顱內出血<br>哪些病人可以不住院？</h1>
   <p class="sub">以 Brain Injury Guidelines (BIG / mBIG) 為核心的風險分層與 disposition 決策</p>
   <div class="tags">
@@ -136,6 +144,7 @@
     <span class="tag">🌍 國際最新指引為主</span>
     <span class="tag">📅 2026-06-01</span>
     <span class="tag">📖 內容來源：侯勝文醫師</span>
+  </div>
   </div>
 </header>
 
