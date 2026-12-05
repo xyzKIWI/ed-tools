@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>病摘縮寫展開（測試版）— 下載與安裝</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid #dde4e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#edf2f0}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1>病摘縮寫展開（測試版）</h1>
+<p>Chrome 擴充功能。在岡山病摘編輯頁打完英文縮寫，縮寫下方會自動出現底線，游標旁浮出提示顯示全稱。<strong>只有按 Tab 或點提示上的按鈕確認，才會展開成全稱。</strong>改字走病摘原本的追蹤修訂，可以檢視、可以退回。</p>
+<p class="meta">版本 0.4.0-rc1 · 2026-12-05 · 改自 <a href="https://highker21.github.io/tools/kmu-note-abbrev.html">highker21 的病摘縮寫展開 v0.3.0</a> · 院內測試中</p>
+<a id="download" class="download" href="kmu-note-abbrev.zip">下載 Chrome 套件 ZIP</a>
+<p class="note">這是測試版：字典的新增意思還在校對中，請先挑不急的病摘試用，展開後請自行核對內容。需要 Chrome 111 以上。</p>
+
+<section class="card">
+<h2>第一次安裝</h2>
+<ol>
+<li>點上方按鈕下載 ZIP，解壓到固定的資料夾，解壓後會看到 <code>extension</code> 資料夾，請保留不要刪。</li>
+<li>Chrome 網址列輸入 <code>chrome://extensions</code>，打開右上角「開發人員模式」。</li>
+<li>點「載入未封裝項目」，選解壓出來、裡面有 <code>manifest.json</code> 的 <code>extension</code> 資料夾。</li>
+<li>打開岡山病摘編輯頁，右下角出現藍色「縮寫 N」按鈕就代表成功。</li>
+</ol>
+<p>更新版本：解壓新版覆蓋同一個資料夾，再到 <code>chrome://extensions</code> 按「重新載入 🔄」，然後重新整理病摘頁。</p>
+</section>
+
+<section class="card">
+<h2>怎麼用</h2>
+<table>
+<tr><th>底線</th><th>代表</th><th>按 Tab</th></tr>
+<tr><td>藍色點狀</td><td>單一意思（例 DM）</td><td>直接展開</td></tr>
+<tr><td>棕色虛線</td><td>有預設意思、可改（CT、ER、ICH）</td><td>打開清單（預選第一個），按 Enter 才展開</td></tr>
+<tr><td>紅色波浪</td><td>一字多義，必須選（PE、LC、CVA…）</td><td>打開清單（不預選），用 ↓／↑ 選好按 Enter</td></tr>
+</table>
+<ul>
+<li>以下兩種情況會出現游標旁提示：打完縮寫再打空白或標點（例 <code>DM␣</code>），或游標停在縮寫結尾、停手約 0.6 秒。</li>
+<li>提示沒出現時，Tab、Enter 照常交給病摘，不會被攔截。<strong>Esc</strong> 關掉提示。</li>
+<li>滑鼠移到底線上也有提示，但只能<strong>點按鈕</strong>展開，鍵盤不作用，避免改到滑鼠底下的字。</li>
+<li>右下角「縮寫 N」面板：列出各欄要處理的縮寫，勾選後按「展開勾選的」；「跳到」只標示位置、不改字。</li>
+<li>面板選項：展開格式、「即時標示」開關、接受鍵改成 Ctrl+Enter（Tab 跟院內片語熱鍵衝突時用）。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>v0.4.0 改了什麼</h2>
+<ul>
+<li>打字時自動辨認，不必再手動開面板；按鈕數字隨打字更新。</li>
+<li>CVA、LC、PTC、MDI、OP、MS、PD 補上常見的另一種意思，改成每次都要選；CT、ER、ICH 有預設意思但不預勾。</li>
+<li><code>ER (+)</code>、<code>ER: positive</code>、<code>ER 90%</code>、<code>metformin ER 500 mg</code> 這類寫法不預選 emergency room。</li>
+<li>一字多義每次都列，並提示「本欄先前定義為 X」。</li>
+<li><code>45y/o</code> 抓得到，依前後文寫成 <code>45-year-old</code> 或 <code>45 years old</code>；後面還沒打字時讓你選。</li>
+<li>跨格式的縮寫（例如一半粗體）會列出，請手動修改。</li>
+<li>展開前會比對內容，內文改過就不套用舊的選擇。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>安全與隱私</h2>
+<ul>
+<li>底線只畫在螢幕上，不寫進病摘，存檔內容不變。</li>
+<li>不連網、不需要任何權限、不碰帳密，只在院內病摘編輯頁執行。</li>
+<li>面板的「診斷」鈕只輸出環境資訊（Chrome 與編輯器版本、是否支援等），不含任何病歷文字。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>測試時請幫忙看</h2>
+<ol>
+<li><code>chrome://version</code> 是否 ≥ 111，能不能載入未封裝項目。</li>
+<li>打 <code>DM </code> 有沒有底線與提示；按 Tab 後追蹤修訂是否顯示刪除 DM、加入全稱，能否退回。</li>
+<li>打 <code>LC </code> 按 Tab：清單不預選，按 ↓ <strong>兩次</strong>才是 laparoscopic cholecystectomy。試完請退回。</li>
+<li>片語熱鍵、中文輸入法是否照常；存檔後重開內容是否正確。</li>
+<li>按「診斷」複製結果帶回，並附上異常畫面。</li>
+</ol>
+<p class="note">已知限制：面板開著時打字，面板上的選擇會被清掉，但沒有提示。展開前請再確認一次勾選內容。</p>
+</section>
+<footer>急診臨床小工具 · Chrome 套件下載與安裝 · 原作 highker21，改版 Kiwi</footer>
+</main>
+</body>
+</html>

@@ -140,6 +140,8 @@ const DOWNLOADS = {
     "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
   "/ncdr-auto-confirm.zip":
     "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
+  "/kmu-note-abbrev.zip":
+    "https://xyzkiwi.github.io/ed-tools/releases/kmu-note-abbrev/kmu-note-abbrev-0.4.0-rc1.zip",
 };
 
 export default {

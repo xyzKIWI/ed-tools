@@ -367,6 +367,17 @@ test("er-session-extension ZIP route preserves GET and filename", async () => {
   assert.equal(response.headers.get("content-disposition"), 'attachment; filename="er-session-extension-v0.4.3.zip"');
 });
 
+test("kmu-note-abbrev ZIP route preserves GET and filename", async () => {
+  const bytes = Uint8Array.from([80, 75, 3, 4]);
+  stubFetch(() => new Response(bytes, {
+    status: 200,
+    headers: { "Content-Type": "application/zip" }
+  }));
+  const response = await worker.fetch(new Request("https://er.kiwi-ai.uk/kmu-note-abbrev.zip"));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-disposition"), 'attachment; filename="kmu-note-abbrev-0.4.0-rc1.zip"');
+});
+
 test("/se and /se.html redirect to /se/ with security headers", async () => {
   const response1 = await worker.fetch(new Request("https://er.kiwi-ai.uk/se"));
   assert.equal(response1.status, 301);

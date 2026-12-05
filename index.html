@@ -269,6 +269,17 @@
           <a class="btn ghost" href="er-session-extension.html">使用說明</a>
         </div>
       </div>
+      <div class="row item dl" id="kmu-note-abbrev" data-kw="病摘 縮寫 展開 全稱 abbreviation 縮寫展開 底線 Tab 追蹤修訂 CKEditor 岡山 highker21 Chrome extension 擴充功能 zip 下載 測試版">
+        <div class="txt">
+          <span class="name">病摘縮寫展開（測試版）</span>
+          <span class="desc">打完縮寫自動畫底線、游標旁顯示全稱，按 Tab 或點按鈕才展開，走追蹤修訂可退回；一字多義一定要先選意思。改自 highker21 的 v0.3.0；目前只在岡山病摘測試。</span>
+          <span class="meta">v0.4.0-rc1（2026-12-05）｜Chrome 擴充功能（需 Chrome 111 以上）｜院內測試中，展開後請自行核對</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://er.kiwi-ai.uk/kmu-note-abbrev.zip">下載 .zip</a>
+          <a class="btn ghost" href="kmu-note-abbrev.html">使用說明</a>
+        </div>
+      </div>
       <div class="row item dl" id="cxr-relabel" data-kw="CXR 胸部X光 胸部 X 光 PACS 回顧 急診清單 影像 AI 平台 重新標註 標註 labelme PACS WebPACS 骨折 肺浸潤 重訓 高醫 岡山 Chrome Edge extension 擴充功能 zip 下載">
         <div class="txt">
           <span class="name">CXR 重新標註</span>
@@ -371,6 +382,7 @@
     "https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip": "https://xyzkiwi.github.io/ed-tools/kmuh-consent-autocloser.zip",
     "https://er.kiwi-ai.uk/cxr-relabel.zip": "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
     "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
+    "https://er.kiwi-ai.uk/kmu-note-abbrev.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmu-note-abbrev/kmu-note-abbrev-0.4.0-rc1.zip",
   };
   const remap = h => ON_GITHUB ? GH[h] : (h.startsWith(KIWI) ? '/' + h.slice(KIWI.length) : undefined);
   document.querySelectorAll('a[href]').forEach(a => {
