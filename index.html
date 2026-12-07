@@ -302,15 +302,16 @@
           <a class="btn ghost" href="ncdr-auto-confirm.html">使用說明</a>
         </div>
       </div>
-      <div class="row item dl" id="kmugh-signature-helper" data-kw="醫師 手寫 簽名 簽署 電子 同意書 SelfieSign 多位醫師 簽名助手 高醫 岡山 Chrome extension 擴充功能 zip 下載">
+      <div id="kmugh-signature-helper" aria-hidden="true"></div>
+      <div class="row item dl" id="kmuh-signature-helper" data-kw="醫師 手寫 簽名 簽署 電子 同意書 SelfieSign 多位醫師 簽名助手 高醫 岡山 Chrome extension 擴充功能 zip 下載">
         <div class="txt">
-          <span class="name">高醫岡山・醫師簽名助手</span>
+          <span class="name">高醫同意書簽名助手</span>
           <span class="desc">醫師直接手寫存檔或匯入圖片，選擇本次醫師後，一鍵導航、帶入簽名與確認，可選擇一併送出。</span>
-          <span class="meta">v0.3.2（2026-12-08）｜Chrome 擴充功能｜僅限獲授權的醫師簽署欄</span>
+          <span class="meta">v0.4.0（2026-12-08）｜Chrome 擴充功能｜高醫本院與岡山</span>
         </div>
         <div class="btns">
-          <a class="btn primary" href="https://er.kiwi-ai.uk/kmugh-signature-helper.zip">下載 .zip</a>
-          <a class="btn ghost" href="kmugh-signature-helper.html">使用說明</a>
+          <a class="btn primary" href="https://er.kiwi-ai.uk/kmuh-signature-helper.zip">下載 .zip</a>
+          <a class="btn ghost" href="kmuh-signature-helper.html">使用說明</a>
         </div>
       </div>
       <!-- gh-only:start 以下程式只在 github.io 與 er.kiwi-ai.uk 顯示；tools.kiwi-ai.uk 與 pages.dev 由 Worker 整段拿掉 -->
@@ -394,7 +395,7 @@
     "https://er.kiwi-ai.uk/cxr-relabel.zip": "https://xyzkiwi.github.io/ed-tools/releases/cxr-relabel/cxr-relabel-1.0.0.zip",
     "https://er.kiwi-ai.uk/ncdr-auto-confirm.zip": "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
     "https://er.kiwi-ai.uk/kmu-note-abbrev.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmu-note-abbrev/kmu-note-abbrev-0.4.0-rc1.zip",
-    "https://er.kiwi-ai.uk/kmugh-signature-helper.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmugh-signature-helper/kmugh-signature-helper-0.3.2.zip",
+    "https://er.kiwi-ai.uk/kmuh-signature-helper.zip": "https://xyzkiwi.github.io/ed-tools/releases/kmuh-signature-helper/kmuh-signature-helper-0.4.0.zip",
   };
   const remap = h => ON_GITHUB ? GH[h] : (h.startsWith(KIWI) ? '/' + h.slice(KIWI.length) : undefined);
   document.querySelectorAll('a[href]').forEach(a => {
