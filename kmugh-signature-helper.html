@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="高醫岡山醫師簽名助手 0.3.2：直接手寫存檔、管理多位醫師簽名，一鍵帶入 SelfieSign 醫師簽署欄。Chrome 擴充功能下載與安裝說明。">
+<title>高醫岡山・醫師簽名助手 — 下載與安裝</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.7;--accent:#0e7490;--border:#dde4e2}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1{font-size:28px;line-height:1.35;margin:18px 0 8px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.meta,footer{color:#52676f;font-size:14px}.download{display:inline-flex;align-items:center;min-height:48px;background:var(--accent);color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.download:hover{background:#155e75}.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #b08a37;padding:12px 16px;background:#fff6df;border-radius:4px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#416783;color:white;font-weight:700;margin-right:8px;vertical-align:-.15em}footer{margin-top:24px}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}.download{width:100%;justify-content:center;text-align:center}}
+</style>
+</head>
+<body><main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1><span class="mark" aria-hidden="true">簽</span>高醫岡山・醫師簽名助手</h1>
+<p>請醫師直接手寫存檔，或匯入既有簽名圖片。支援多位醫師；核對本次文件與醫師後，由外掛導航至簽署欄、帶入簽名並按確認，也可選擇一併送出。</p>
+<p class="meta">版本 0.3.2 · 2026-12-08 · Chrome 112 以上 · 岡山 SelfieSign 同意書頁面</p>
+<a id="download" class="download" href="kmugh-signature-helper.zip?v=0.3.2">下載擴充功能 ZIP（0.3.2）</a>
+<p class="note">使用前請核對文件、醫師及簽署欄，並取得該醫師授權。「一併送出」與「授權本次操作」預設勾選，按「自動完成簽名」即啟動本次流程；只需簽名時請先取消「一併送出」。</p>
+<section class="card"><h2>第一次安裝</h2><ol>
+<li>下載 ZIP 並解壓到固定資料夾，之後保留這個資料夾。</li>
+<li>在 Chrome 網址列輸入 <code>chrome://extensions</code>，開啟「開發人員模式」。</li>
+<li>按「載入未封裝項目」，選擇解壓後的 <code>extension</code> 資料夾，裡面應有 <code>manifest.json</code>。</li>
+<li>按網址列旁的拼圖圖示，將「簽」釘選到工具列；已開啟的同意書頁面請重新整理。</li>
+</ol></section>
+<section class="card"><h2>讓醫師直接手寫存檔</h2><ol>
+<li>按工具列「簽」→「新增／管理醫師簽名」。需要較大畫面時，可開啟完整頁面簽名。</li>
+<li>輸入醫師名稱，請醫師本人用滑鼠、觸控筆或手指在白色區域簽名；可復原上一筆或清除重簽。</li>
+<li>核對預覽及使用授權，再儲存該醫師的簽名。可依序新增多位醫師。</li>
+<li>預設只保存於本次瀏覽器工作階段；需要下次開啟 Chrome 繼續使用，請勾選「保留在這台電腦」。</li>
+</ol><p>已有簽名圖片也可匯入 PNG、JPG、WebP，每份限 5 MB。安裝包未附任何真實醫師簽名。</p></section>
+<section class="card"><h2>從同意書頁面自動完成簽名</h2><ol>
+<li>先核對院方同意書、本次醫師與補充說明。</li>
+<li>按「簽」，選擇本次醫師並核對簽名預覽。</li>
+<li>核對送出選項與授權勾選後，按視窗頂部「自動完成簽名」。外掛依序操作：前往簽名框 → 開啟醫師簽署欄 → 帶入 → 確認 → 依選項送出。</li>
+<li>勾選送出時，會等待院方「是否送出簽名結果？」視窗可操作，再按確認。請確認院方結果；若網路中斷或未顯示完成，先核對結果再操作。</li>
+</ol><p>也可自行開啟醫師簽署框，再使用「僅帶入目前已開啟的簽名框」，最後由你按院方確認。</p></section>
+<section class="card"><h2>簽名保存與適用範圍</h2><ul>
+<li>簽名保存在目前 Chrome 使用者的本機儲存空間，不同步至 Chrome 帳號，也沒有另外加密。公用電腦完成使用後，可到管理頁刪除簽名。</li>
+<li>外掛僅支援岡山 <code>svs.kmugh.org.tw</code> 的同意書簽署頁，不變更院方登入身分或指定簽署人。</li>
+<li>只處理目前文件中獲授權的單一普通醫師簽署欄；病人／家屬欄位、多個無法判定的候選欄位、錄影或其他驗證、未完成的必填項目會停止並提示。</li>
+<li>簽名以圖片帶入，不建立手寫壓力或時間軌跡。使用方式仍須符合院方規範。</li>
+<li>外掛不另存病人資料、院方授權網址或簽署紀錄；簽名依院方原有頁面流程處理。</li>
+</ul></section>
+<section class="card"><h2>更新與版本資訊</h2><p>更新時將新版 <code>extension</code> 內容替換到原安裝位置，在 <code>chrome://extensions</code> 按重新載入，再重新整理同意書頁面。若要保留簽名，請先確認已勾選持續保存，並維持原安裝路徑。</p>
+<p><b>0.3.2：</b>400px 寬工具視窗、主要按鈕置頂、醫療青介面，授權預設勾選並於完成後清除；保留多醫師簽名與最後送出確認視窗修正。</p>
+<p class="meta">外掛程式通過 52 項 Node 測試；0.3.1 簽署流程已由使用者於院方實測確認。觸控筆及觸控裝置仍需依設備實測。</p>
+</section>
+<footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
+</main><script>
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/kmugh-signature-helper/kmugh-signature-helper-0.3.2.zip";
+</script></body></html>
