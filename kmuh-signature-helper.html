@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="高醫同意書簽名助手 0.5.0：高醫岡山醫師名單、批次簽署、日期浮水印及受管更新。Chrome 擴充功能下載與安裝說明。">
+<meta name="description" content="高醫同意書簽名助手 0.5.1：高醫岡山醫師名單、批次簽署、日期浮水印及 Google Drive 受管更新。Chrome 擴充功能下載與安裝說明。">
 <title>高醫同意書簽名助手 — 下載與安裝</title>
 <style>
 :root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.7;--accent:#0e7490;--border:#dde4e2}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1{font-size:28px;line-height:1.35;margin:18px 0 8px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.meta,footer{color:#52676f;font-size:14px}.download{display:inline-flex;align-items:center;min-height:48px;background:var(--accent);color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.download:hover{background:#155e75}.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #b08a37;padding:12px 16px;background:#fff6df;border-radius:4px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#416783;color:white;font-weight:700;margin-right:8px;vertical-align:-.15em}footer{margin-top:24px}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}.download{width:100%;justify-content:center;text-align:center}}
@@ -13,8 +13,8 @@
 <a class="back" href="./#work-tools">← 回上班小工具</a>
 <h1><span class="mark" aria-hidden="true">簽</span>高醫同意書簽名助手</h1>
 <p>請醫師直接手寫存檔，或匯入既有簽名圖片。支援多位醫師；核對本次文件與醫師後，由外掛導航至簽署欄、帶入簽名並按確認，也可選擇一併送出。</p>
-<p class="meta">版本 0.5.0 · Chrome 112 以上 · 高醫本院與岡山 SelfieSign</p>
-<a id="download" class="download" href="releases/kmuh-signature-helper/kmuh-signature-helper-0.5.0.zip">下載擴充功能 ZIP（0.5.0）</a>
+<p class="meta">版本 0.5.1 · Chrome 112 以上 · 高醫本院與岡山 SelfieSign</p>
+<a id="download" class="download" href="releases/kmuh-signature-helper/kmuh-signature-helper-0.5.1.zip">下載擴充功能 ZIP（0.5.1）</a>
 <p class="note">使用前請逐份核對文件、醫師及簽署欄，並取得該醫師授權。只需簽名時，先取消「一併按院方送出」。</p>
 <section class="card"><h2>第一次安裝</h2><ol>
 <li>下載 ZIP 並解壓到固定資料夾，之後保留這個資料夾。</li>
@@ -43,8 +43,8 @@
 </ul></section>
 <section class="card"><h2>更新與選用設定</h2><p>將新版 <code>extension</code> 內容替換到原安裝位置，在 <code>chrome://extensions</code> 按重新載入，再重新整理同意書頁面。既有持久保存的簽名會在首次讀取時移轉。</p>
 <p>雲端同步預設關閉。有院方管理者提供的 Apps Script 網址和存取碼時，可在管理頁連線。稽核上傳需另行勾選。同步內容限名單、浮水印文字及選用的遮蔽稽核紀錄。</p>
-<p>管理者可另外安裝受管 Windows 更新器。更新器會在 Chrome 關閉時驗證發布簽章與檔案的 SHA-256，更新原資料夾並保留上一版備份。</p>
-<a href="releases/kmuh-signature-helper/kmuh-signature-station-updater-0.5.0.zip">下載 Windows 更新器與設定說明</a>
+<p>受管 Windows 更新器從管理者提供的 Apps Script 端點取得 Google Drive 核准的最新版，驗證 SHA-256 後於 Chrome 關閉時更新。從 0.5.0 升級時，管理者需先部署新版端點並手動更換一次站台更新器。</p>
+<a href="releases/kmuh-signature-helper/kmuh-signature-station-updater-0.5.1.zip">下載 Windows 更新器與設定說明</a>
 </section>
 <footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
 </main></body></html>
