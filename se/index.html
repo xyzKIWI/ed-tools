@@ -1516,10 +1516,10 @@
     </div>
 
     <!-- Codex Review & Clinical Guideline Comparison Panel -->
-    <details class="guideline-accordion no-print">
+    <details class="guideline-accordion no-print" id="guideline">
       <summary>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        臨床醫學指引對照與安全備忘 (Codex 審查建議)
+        臨床醫學指引對照與安全備忘
       </summary>
       <div class="guideline-body">
         <p>本數位檢核單以高醫急診部/神經部正式核定之「癲癇重積檢核單」為最高基準，並經 Codex 參照 AES 2016、NCS 2012、ENLS v6 (2024) 及 ESETT 研究進行審查對照：</p>
@@ -1574,7 +1574,7 @@
   <div class="disc no-print">
     ⚠️ <b>免責：</b>本工具僅供臨床決策輔助參考，不取代臨床判斷、官方仿單與最新指引，
     使用前請自行核對原始資料來源。<br>
-    <b>內容來源：</b>高醫急診部／神經部「癲癇重積檢核單」院內協定；國際指引對照見上方「臨床醫學指引對照與安全備忘」。（網頁更新：2026-12-05｜資料日期：2026-10-23）
+    <b>內容來源：</b>高醫急診部／神經部「癲癇重積檢核單」院內協定；國際指引對照見檢核單操作模式最下方的「<a href="#guideline" onclick="openGuideline(event)">臨床醫學指引對照與安全備忘</a>」。（網頁更新：2026-12-05｜資料日期：2026-10-23）
   </div>
 
 </div><!-- /.wrap -->
@@ -1832,6 +1832,14 @@ document.addEventListener('visibilitychange', async () => {
     renderTimer();
   }
 });
+
+/* 頁尾連結：指引對照只在檢核單模式裡，先切過去、展開再捲到該段 */
+function openGuideline(e) {
+  if (e) e.preventDefault();
+  switchView('checklist');
+  const g = document.getElementById('guideline');
+  if (g) { g.open = true; g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
 
 function switchView(mode, scrollToTop) {
   const chkView = document.getElementById('checklistView');
