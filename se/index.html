@@ -558,6 +558,7 @@
     border-radius: 99px;
     font-size: 0.8rem;
     font-weight: 700;
+    white-space: nowrap; /* 「0 ~ 5 分鐘」不要在手機上拆成兩三行 */
   }
   .tl-card {
     background: #fff;
@@ -1104,7 +1105,7 @@
           <label class="field-label">案件啟動時間</label>
           <div style="display:flex; gap:6px;">
             <input type="datetime-local" id="activationTime" class="input-text" style="flex:1;" oninput="saveData(); updateEMR();">
-            <button class="btn btn-sm" onclick="setNowTime('activationTime')">現在</button>
+            <button class="btn btn-sm" style="flex-shrink:0; white-space:nowrap;" onclick="setNowTime('activationTime')">現在</button>
           </div>
         </div>
       </div>

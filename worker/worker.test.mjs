@@ -378,6 +378,17 @@ test("kmu-note-abbrev ZIP route preserves GET and filename", async () => {
   assert.equal(response.headers.get("content-disposition"), 'attachment; filename="kmu-note-abbrev-0.4.0-rc1.zip"');
 });
 
+test("kmuh-signature-helper ZIP route saves with the version in its filename", async () => {
+  const bytes = Uint8Array.from([80, 75, 3, 4]);
+  stubFetch(() => new Response(bytes, {
+    status: 200,
+    headers: { "Content-Type": "application/zip" }
+  }));
+  const response = await worker.fetch(new Request("https://er.kiwi-ai.uk/kmuh-signature-helper.zip"));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-disposition"), 'attachment; filename="kmuh-signature-helper-0.5.1.zip"');
+});
+
 test("/se and /se.html redirect to /se/ with security headers", async () => {
   const response1 = await worker.fetch(new Request("https://er.kiwi-ai.uk/se"));
   assert.equal(response1.status, 301);

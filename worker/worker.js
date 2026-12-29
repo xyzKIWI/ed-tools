@@ -142,6 +142,8 @@ const DOWNLOADS = {
     "https://xyzkiwi.github.io/ed-tools/releases/ncdr-auto-confirm/ncdr-auto-confirm-1.1.1.zip",
   "/kmu-note-abbrev.zip":
     "https://xyzkiwi.github.io/ed-tools/releases/kmu-note-abbrev/kmu-note-abbrev-0.4.0-rc1.zip",
+  "/kmuh-signature-helper.zip":
+    "https://xyzkiwi.github.io/ed-tools/releases/kmuh-signature-helper/kmuh-signature-helper-0.5.1.zip",
 };
 
 export default {

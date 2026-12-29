@@ -82,6 +82,7 @@
   .btn.ghost:hover{background:var(--teal-l);}
 
   .meta{font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .nw{white-space:nowrap;} /* 日期整段不斷行 */
   .stale{display:block; color:var(--warn); font-weight:700;}
 
   footer{padding-block:34px 48px; font-size:.8rem; color:var(--muted);}
@@ -138,7 +139,7 @@
          data-kw="兒科藥物劑量速算 兒童 小兒 小孩 pediatric peds dose 劑量 體重 年齡 Ketamine Vial amp 供應狀態 URI 鎮靜 抗生素 退燒 PALS 急救 AHA AAP">
         <span class="name">兒科劑量</span>
         <span class="desc">體重／年齡算 mg・mL・開藥量；含供應狀態與 PALS 流程</span>
-        <span class="meta">網頁更新 2026-12-25<br>資料校對 2026-09-21</span>
+        <span class="meta">網頁更新 2026-12-30<br>資料校對 2026-09-21</span>
       </a>
       <a class="tile item" href="https://er.kiwi-ai.uk/heparin/" data-reviewed="2026-11-03"
          title="Heparin dose 調整計算：輸入體重、aPTT 與目前流速，依高醫 ICU protocol 計算 ACS 或 VTE/PE 的 heparin pump 流速。"
@@ -176,13 +177,13 @@
          data-kw="高醫 癲癇重積 status epilepticus SE 神經部 急診 檢核單 抽搐 止痙 keppra lorazepam midazolam 劑量 計算機 倒數計時 EMR">
         <span class="name">高醫急診部/神經部 癲癇重積 (Status Epilepticus) 檢核單</span>
         <span class="desc">成人癲癇重積急救檢核流程、動態體重劑量換算（Lorazepam、Keppra、Midazolam）、5分鐘階段倒數計時器、一鍵產生 EMR 病歷與 1:1 紙本列印。</span>
-        <span class="meta">內容來源：高醫急診部／神經部協定｜網頁更新：2026-12-05｜資料日期：2026-10-23</span>
+        <span class="meta">內容來源：高醫急診部／神經部協定｜<span class="nw">網頁更新：2026-12-05</span>｜<span class="nw">資料日期：2026-10-23</span></span>
       </a>
       <a class="row item" href="mtbi-ich-discharge.html"
          data-kw="輕微外傷性顱內出血 出院準則 mTBI TBI ICH 頭部外傷 顱內出血 腦出血 mBIG BIG 侯勝文">
         <span class="name">輕微外傷性顱內出血：出院準則速覽</span>
         <span class="desc">哪些輕微外傷性顱內出血病人可以不住院？風險分層、紅旗徵象與決策流程，內建點選式快速判定（mBIG 分級）。</span>
-        <span class="meta">內容來源：侯勝文醫師｜網頁更新：2026-12-05｜資料日期：2026-06-01</span>
+        <span class="meta">內容來源：侯勝文醫師｜<span class="nw">網頁更新：2026-12-05</span>｜<span class="nw">資料日期：2026-06-01</span></span>
       </a>
     </div>
   </section>
@@ -295,7 +296,7 @@
         <div class="txt">
           <span class="name">NCDR 通報清單自動確認</span>
           <span class="desc">行動救護車通報清單紅框自動確認，另有獨立自動刷新開關；掃描、刷新各可選 10 秒／30 秒／1 分鐘，也可暫停確認、只刷新清單；支援本院與岡山。</span>
-          <span class="meta">v1.1.1（2026-12-04）｜Chrome 擴充功能｜需開著已登入的通報清單分頁</span>
+          <span class="meta">v1.1.1（2026-12-04）｜Chrome 擴充功能（需 Chrome 120 以上）｜需開著已登入的通報清單分頁</span>
         </div>
         <div class="btns">
           <a class="btn primary" href="https://er.kiwi-ai.uk/ncdr-auto-confirm.zip">下載 .zip</a>
@@ -306,8 +307,8 @@
       <div class="row item dl" id="kmuh-signature-helper" data-kw="醫師 手寫 簽名 簽署 電子 同意書 SelfieSign 多位醫師 簽名助手 高醫 岡山 Chrome extension 擴充功能 zip 下載">
         <div class="txt">
           <span class="name">高醫同意書簽名助手</span>
-          <span class="desc">醫師直接手寫存檔或匯入圖片，選擇本次醫師後，一鍵導航、帶入簽名與確認，可選擇一併送出。</span>
-          <span class="meta">v0.5.1（2026-12-08）｜Chrome 擴充功能｜高醫本院與岡山</span>
+          <span class="desc">Chrome 套件，在簽名網頁裡幫忙簽：醫師直接手寫存檔或匯入圖片，選擇本次醫師後，一鍵導航、帶入簽名與確認，可選擇一併送出。</span>
+          <span class="meta">v0.5.1（2026-12-08）｜Chrome 擴充功能（需 Chrome 112 以上）｜高醫本院與岡山</span>
         </div>
         <div class="btns">
           <a class="btn primary" href="https://er.kiwi-ai.uk/kmuh-signature-helper.zip">下載 .zip</a>
@@ -318,7 +319,7 @@
       <div class="row item dl" data-gh-only data-kw="同意書 數位簽名 ConsentForm 卡簽 岡山 高醫 KMUH KMUGH 60秒 1分鐘 自動關閉 exe Windows 下載">
         <div class="txt">
           <span class="name">KMUH 數位簽名同意書系統自動關閉工具</span>
-          <span class="desc">簽名網頁開啟 1 分鐘後自動關閉，保留醫師卡簽時間。</span>
+          <span class="desc">Windows 小程式，不負責簽名：簽名網頁開啟 1 分鐘後自動關閉，保留醫師卡簽時間。</span>
           <span class="meta">Windows 10／11｜免安裝 exe｜可設開機自動啟動</span>
         </div>
         <div class="btns">
