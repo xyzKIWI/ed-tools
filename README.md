@@ -32,6 +32,7 @@
 | 病摘縮寫展開 v0.4.0-rc1（Chrome 擴充功能；即時底線＋游標旁提示、Tab 確認才展開、走追蹤修訂；改自 highker21 v0.3.0；岡山院內測試版） | kmu-note-abbrev（私人原始碼） | <https://er.kiwi-ai.uk/kmu-note-abbrev.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/kmu-note-abbrev.html) |
 | 高醫同意書簽名助手 v0.5.1（Chrome 擴充功能；批次簽署、日期浮水印、醫師名單與 Google Drive 受管更新，高醫本院與岡山） | kmuh-signature-helper（私人原始碼） | <https://er.kiwi-ai.uk/kmuh-signature-helper.zip>（直接下載） | [安裝說明](https://er.kiwi-ai.uk/kmuh-signature-helper.html) |
 | KMUH 數位簽名同意書系統自動關閉工具（Windows exe） | kmuh-consent-autocloser（私人原始碼） | <https://er.kiwi-ai.uk/kmuh-consent-autocloser.zip>（直接下載） | [使用說明](https://er.kiwi-ai.uk/kmuh-consent-autocloser.html) |
+| 急診護理站 Excel／CSV 匯出修復工具 v1.0.0（免 Office 32 位元 HKCU COM Shim） | kmugh-excel-shim（私人原始碼） | <https://er.kiwi-ai.uk/kmugh-excel-shim.zip>（直接下載） | [使用說明](https://er.kiwi-ai.uk/kmugh-excel-shim.html) |
 | 輕微外傷性顱內出血出院準則（內容來源：侯勝文醫師；含點選式快速判定） | 本 repo（`mtbi-ich-discharge.html`） | <https://er.kiwi-ai.uk/mtbi-ich-discharge.html> | <https://xyzkiwi.github.io/ed-tools/mtbi-ich-discharge.html> |
 | 高醫急診部/神經部癲癇重積檢核單（含即時劑量計算、5分鐘計時器、EMR紀錄與紙本列印） | 本 repo（`se/`） | <https://er.kiwi-ai.uk/se/> | <https://xyzkiwi.github.io/ed-tools/se/> |
 | 多瀏覽器深色模式切換（Chrome／Comet／Edge／IE，Windows 批次檔） | [chrome-dark-mode](https://github.com/xyzKIWI/chrome-dark-mode)（公開） | [ChromeDarkMode.bat](https://github.com/xyzKIWI/chrome-dark-mode/releases/latest/download/ChromeDarkMode.bat)（主要下載，GitHub Release；exe 版同一 Release 仍在） | [Releases](https://github.com/xyzKIWI/chrome-dark-mode/releases/latest) |

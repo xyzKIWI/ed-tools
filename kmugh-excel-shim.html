@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急診護理站 Excel／CSV 匯出修復工具 — 下載與使用</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1>急診護理站 Excel／CSV 匯出修復工具</h1>
+<p>解決未安裝 Microsoft Office（例如改裝 LibreOffice、Wordraft 等開源軟體）的 Windows 電腦上，使用<strong>急診護理站作業系統（<code>PrjO90.exe</code>）</strong>匯出 <strong>Excel (<code>.xls</code>)</strong> 或 <strong>CSV (<code>.csv</code>)</strong> 時出現「<strong>類別未登錄</strong>」錯誤的問題。</p>
+<p class="meta">v1.0.0（2026-12-31）· Windows 10／11 · 免系統管理員權限 · 不動醫院原程式</p>
+<a id="download" class="download" href="kmugh-excel-shim.zip" download="kmugh-excel-shim-1.0.0.zip">下載 ZIP（原始碼＋安裝腳本）</a>
+
+<section class="card">
+<h2>安裝與使用方式</h2>
+<ol>
+<li>點上方按鈕下載 ZIP 並解壓縮（內含純文字原始碼與安裝腳本，<strong>不含預編譯 exe／dll</strong>）。</li>
+<li>雙擊資料夾內的 <strong><code>install.bat</code></strong>（不需要右鍵系統管理員）。</li>
+<li>腳本會自動把檔案複製到 <code>%LOCALAPPDATA%\KMUGH-ExcelShim\</code>，呼叫 Windows 內建 .NET 4.x 編譯器現場編譯 32 位元 COM Shim，並只註冊到目前使用者的 <code>HKCU\Software\Classes</code>。</li>
+<li>如果「急診護理站作業系統」當時已經開著，<strong>關閉後重新開啟一次</strong>即可正常匯出 Excel 與 CSV。</li>
+<li>下載與解壓縮的暫存資料夾安裝完成後即可刪除，不影響運作。</li>
+</ol>
+<p class="note"><strong>MS Office 防呆保護：</strong>安裝前會自動檢查 <code>HKLM</code>（32 位元與 64 位元）是否已裝真正的 Microsoft Excel；若有偵測到會自動中止，避免蓋掉原本的 Office。</p>
+</section>
+
+<section class="card">
+<h2>為什麼連 CSV 都會失敗？</h2>
+<p><code>PrjO90.exe</code>（以及同系列 <code>PrjO34.exe</code>）是 32 位元 VB6 程式。不論在「匯出 Listview 資料至 Excel」視窗選 <strong>Excel</strong> 還是 <strong>CSV</strong>，底層都會先呼叫 <code>Excel.Application</code> COM 物件寫入工作表，最後才呼叫 <code>SaveAs</code> 存檔。電腦沒有 Microsoft Office 時就會直接跳出「類別未登錄」（<code>0x80040154</code>）。</p>
+<ul>
+<li><strong>Excel（<code>.xls</code>）：</strong>內建純 C# BIFF8 寫入器，支援單／多工作表與自動欄寬，可直接用 LibreOffice Calc 開啟。</li>
+<li><strong>CSV（<code>.csv</code>）：</strong>輸出 UTF-8 with BOM（RFC 4180），避開繁體中文亂碼並保留病歷號等前導零。</li>
+<li><strong>隱私與安全性：</strong>完全在記憶體內完成寫檔，不呼叫外部程式、不留存任何病患資料暫存檔；醫院原程式（<code>C:\KMUH_HIS\*</code>）零更動。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>選用驗證與移除方式</h2>
+<ul>
+<li><strong>自我驗證：</strong>在 PowerShell 執行 <code>tests\run_verify.ps1</code>，會以假資料驗證 32 位元 COM 介面、<code>.xls</code>／<code>.csv</code> 結構與邊界保護（若有安裝 LibreOffice 與 Python <code>openpyxl</code> 會自動再做轉檔與逐格驗證）。</li>
+<li><strong>完整移除：</strong>雙擊 <strong><code>uninstall.bat</code></strong> 即可清除所有 <code>HKCU\Software\Classes</code> 登錄項目；關閉 <code>PrjO90.exe</code> 後可再刪除 <code>%LOCALAPPDATA%\KMUGH-ExcelShim\</code> 資料夾。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>注意事項</h2>
+<ul>
+<li><strong>未來若安裝 Microsoft Office：</strong><code>HKCU\Software\Classes</code> 優先權高於系統層 <code>HKLM</code>，安裝 Office 前後請務必先執行 <code>uninstall.bat</code>，讓系統切回真正的 Excel。</li>
+<li><strong>共用／多帳號電腦：</strong>註冊資訊寫在目前使用者（<code>HKCU</code>），其他 Windows 帳號登入後需各自執行一次 <code>install.bat</code>。</li>
+<li><strong>更新新版時若程式開著：</strong>腳本會自動把被鎖定的舊 DLL 更名為 <code>KmughExcelShim.dll.old.&lt;時間戳&gt;</code> 再編譯新版；重開 <code>PrjO90.exe</code> 後即可刪除舊檔。</li>
+<li><strong>適用範圍：</strong>本工具以高醫岡山急診護理站（<code>PrjO90.exe</code>）實測驗證，請依院內資訊安全規範使用。</li>
+</ul>
+</section>
+
+<footer>急診臨床小工具 · Windows 工具下載與使用</footer>
+</main>
+</body>
+</html>
