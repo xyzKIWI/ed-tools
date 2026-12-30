@@ -19,13 +19,14 @@
 <section class="card">
 <h2>安裝與使用方式</h2>
 <ol>
-<li>點上方按鈕下載 ZIP 並解壓縮（內含純文字原始碼與安裝腳本，<strong>不含預編譯 exe／dll</strong>）。</li>
-<li>雙擊資料夾內的 <strong><code>install.bat</code></strong>（不需要右鍵系統管理員）。</li>
+<li>點上方按鈕下載 ZIP，在檔案上按右鍵選<strong>「解壓縮全部」</strong>（內含純文字原始碼與安裝腳本，<strong>不含預編譯 exe／dll</strong>）。請勿直接在 ZIP 視窗裡雙擊 <code>install.bat</code>，會因為找不到其他檔案而失敗。</li>
+<li>雙擊解壓縮後資料夾內的 <strong><code>install.bat</code></strong>（不需要右鍵系統管理員）。視窗最後出現 <code>[DONE]</code> 就是安裝成功；出現 <code>[ERROR]</code> 請截圖回報。</li>
 <li>腳本會自動把檔案複製到 <code>%LOCALAPPDATA%\KMUGH-ExcelShim\</code>，呼叫 Windows 內建 .NET 4.x 編譯器現場編譯 32 位元 COM Shim，並只註冊到目前使用者的 <code>HKCU\Software\Classes</code>。</li>
 <li>如果「急診護理站作業系統」當時已經開著，<strong>關閉後重新開啟一次</strong>即可正常匯出 Excel 與 CSV。</li>
 <li>下載與解壓縮的暫存資料夾安裝完成後即可刪除，不影響運作。</li>
 </ol>
 <p class="note"><strong>MS Office 防呆保護：</strong>安裝前會自動檢查 <code>HKLM</code>（32 位元與 64 位元）是否已裝真正的 Microsoft Excel；若有偵測到會自動中止，避免蓋掉原本的 Office。</p>
+<p class="note"><strong>出現安全性警告時：</strong>Windows 可能提醒檔案來自網路，請先確認 ZIP 是從本站下載的再繼續。若被院內防毒軟體攔下，請洽資訊室，不要自行關閉防毒或繞過。</p>
 </section>
 
 <section class="card">
@@ -41,8 +42,8 @@
 <section class="card">
 <h2>選用驗證與移除方式</h2>
 <ul>
-<li><strong>自我驗證：</strong>在 PowerShell 執行 <code>tests\run_verify.ps1</code>，會以假資料驗證 32 位元 COM 介面、<code>.xls</code>／<code>.csv</code> 結構與邊界保護（若有安裝 LibreOffice 與 Python <code>openpyxl</code> 會自動再做轉檔與逐格驗證）。</li>
-<li><strong>完整移除：</strong>雙擊 <strong><code>uninstall.bat</code></strong> 即可清除所有 <code>HKCU\Software\Classes</code> 登錄項目；關閉 <code>PrjO90.exe</code> 後可再刪除 <code>%LOCALAPPDATA%\KMUGH-ExcelShim\</code> 資料夾。</li>
+<li><strong>自我驗證：</strong>安裝完成後，在 PowerShell 貼上 <code>powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\KMUGH-ExcelShim\tests\run_verify.ps1"</code> 執行，會以假資料驗證 32 位元 COM 介面、<code>.xls</code>／<code>.csv</code> 結構與邊界保護（若有安裝 LibreOffice 與 Python <code>openpyxl</code> 會自動再做轉檔與逐格驗證）。</li>
+<li><strong>完整移除：</strong>雙擊解壓縮資料夾內的 <strong><code>uninstall.bat</code></strong>（資料夾已刪除的話，請重新下載 ZIP 並解壓縮），就會清除所有 <code>HKCU\Software\Classes</code> 登錄項目；關閉 <code>PrjO90.exe</code> 後可再刪除 <code>%LOCALAPPDATA%\KMUGH-ExcelShim\</code> 資料夾。</li>
 </ul>
 </section>
 
