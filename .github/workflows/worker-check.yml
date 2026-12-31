@@ -4,10 +4,18 @@ on:
   push:
     paths:
       - "worker/**"
+      - "tests/**"
+      - "tools/**"
+      - "**.html"
+      - "**.zip"
       - ".github/workflows/worker-check.yml"
   pull_request:
     paths:
       - "worker/**"
+      - "tests/**"
+      - "tools/**"
+      - "**.html"
+      - "**.zip"
       - ".github/workflows/worker-check.yml"
 
 permissions:
@@ -26,3 +34,5 @@ jobs:
         run: node --check worker/worker.js
       - name: Run Worker tests
         run: node --test worker/worker.test.mjs
+      - name: Check hub links and copy message
+        run: node --test tests/hub.test.mjs

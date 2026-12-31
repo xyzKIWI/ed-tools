@@ -57,7 +57,8 @@
 4. 部署：main 分支根目錄 → GitHub Pages（Settings → Pages → Deploy from a branch）
 5. 上線後回到本 repo：`index.html` 加一張卡片（名稱、一句話、資料校對日、連結），README 表格加一列
    - 「速查／速算」區用 `.tile` 格子：`data-reviewed="YYYY-MM-DD"`（超過 90 天自動標琥珀色提醒）、`.meta` 寫`網頁更新 日期<br>資料校對 日期`（工具頁改版時只換網頁更新日，重新核對內容才換資料校對日）、`data-kw`（搜尋關鍵字，中英同義詞都放）、`title`（完整名稱與說明）；其他區用 `.row`
-   - ⚠️ 主頁搜尋框內建 calc（原 ed-calc）的 72 項清單（`index.html` 底部 `const CALC`，由 calc `index.html` 的分類卡片抽出）。**calc 增刪項目時要同步重抽**，否則搜尋找不到新項目
+   - ⚠️ 主頁搜尋框內建 calc 的 72 項清單（`index.html` 底部 `const CALC`，含中英文名稱與直達連結）。**calc 增刪項目或改名後跑一次 `node tools/sync-calc.mjs`**，否則搜尋找不到新項目
+   - 改完跑 `node --test tests/hub.test.mjs`：檢查卡片連結、`GH` 對應表與 Worker 路由是否一致
 6. 在 `worker/worker.js` 的 `TOOLS` 加一條短路徑對應（如 `"/xxx": "https://xyzkiwi.github.io/xxx-tool"`），`worker/` 目錄下 `npx wrangler deploy` **＋** `npm run deploy:pages`（pages.dev 備援站）；卡片連結用 `https://er.kiwi-ai.uk/xxx/`，並在 `index.html` 腳本的 `GH` 對應表加一列 GitHub 原址（github.io 版靠它換連結）
 
 ⚠️ **第 6 步不做等於沒上線**：程式碼推上 GitHub、Pages 也建好了，`er.kiwi-ai.uk/xxx/` 還是會 404 —— Worker 跑的是上次 deploy 的版本，`worker.js` 進 repo 不會自動生效。驗收句是 `curl -o /dev/null -w "%{http_code}" https://tools.kiwi-ai.uk/xxx/` 拿到 200，不是「GitHub 上有檔案」。

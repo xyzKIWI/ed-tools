@@ -1575,7 +1575,7 @@
   <div class="disc no-print">
     ⚠️ <b>免責：</b>本工具僅供臨床決策輔助參考，不取代臨床判斷、官方仿單與最新指引，
     使用前請自行核對原始資料來源。<br>
-    <b>內容來源：</b>高醫急診部／神經部「癲癇重積檢核單」院內協定；國際指引對照見檢核單操作模式最下方的「<a href="#guideline" onclick="openGuideline(event)">臨床醫學指引對照與安全備忘</a>」。（網頁更新：2026-12-05｜資料日期：2026-10-23）
+    <b>內容來源：</b>高醫急診部／神經部「癲癇重積檢核單」院內協定；國際指引對照見檢核單操作模式最下方的「<a href="#guideline" onclick="openGuideline(event)">臨床醫學指引對照與安全備忘</a>」。（網頁更新：2027-01-01｜資料日期：2026-10-23）
   </div>
 
 </div><!-- /.wrap -->
@@ -2200,9 +2200,13 @@ function fallbackCopy(text) {
   ta.value = text;
   document.body.appendChild(ta);
   ta.select();
-  document.execCommand('copy');
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
   document.body.removeChild(ta);
-  showToast('✅ 已複製 EMR 癲癇重積處置紀錄至剪貼簿！');
+  // 沒複製成功就要說清楚：剪貼簿還是舊內容，直接貼上可能貼到別人的紀錄
+  showToast(ok
+    ? '✅ 已複製 EMR 癲癇重積處置紀錄至剪貼簿！'
+    : '⚠️ 複製失敗，剪貼簿仍是之前的內容，請勿直接貼上。\n請到「檢核單操作模式」的病歷草稿，手動選取文字複製。');
 }
 
 function showToast(msg) {
