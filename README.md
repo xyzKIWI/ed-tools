@@ -56,7 +56,7 @@
 3. 工具頁面內必有：版本或資料最後校對日、免責聲明
 4. 部署：main 分支根目錄 → GitHub Pages（Settings → Pages → Deploy from a branch）
 5. 上線後回到本 repo：`index.html` 加一張卡片（名稱、一句話、資料校對日、連結），README 表格加一列
-   - 「速查／速算」區用 `.tile` 格子：`data-reviewed="YYYY-MM-DD"`（超過 90 天自動標琥珀色提醒）、`.meta` 寫`網頁更新 日期<br>資料校對 日期`（工具頁改版時只換網頁更新日，重新核對內容才換資料校對日）、`data-kw`（搜尋關鍵字，中英同義詞都放）、`title`（完整名稱與說明）；其他區用 `.row`
+   - 「速查／速算」區用 `.tile` 格子：`data-reviewed="YYYY-MM-DD"`（超過 90 天自動標琥珀色提醒；ICD-10 與兒科劑量依 Kiwi 決定不提醒，不要加）、`.meta` 寫`網頁更新 日期<br>資料校對 日期`（工具頁改版時只換網頁更新日，重新核對內容才換資料校對日）、`data-kw`（搜尋關鍵字，中英同義詞都放）、`title`（完整名稱與說明）；其他區用 `.row`
    - ⚠️ 主頁搜尋框內建 calc 的 72 項清單（`index.html` 底部 `const CALC`，含中英文名稱與直達連結）。**calc 增刪項目或改名後跑一次 `node tools/sync-calc.mjs`**，否則搜尋找不到新項目
    - 改完跑 `node --test tests/hub.test.mjs`：檢查卡片連結、`GH` 對應表與 Worker 路由是否一致
 6. 在 `worker/worker.js` 的 `TOOLS` 加一條短路徑對應（如 `"/xxx": "https://xyzkiwi.github.io/xxx-tool"`），`worker/` 目錄下 `npx wrangler deploy` **＋** `npm run deploy:pages`（pages.dev 備援站）；卡片連結用 `https://er.kiwi-ai.uk/xxx/`，並在 `index.html` 腳本的 `GH` 對應表加一列 GitHub 原址（github.io 版靠它換連結）
