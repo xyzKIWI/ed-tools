@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>病歷快速開啟 — 下載與使用</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #dde4e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#edf2f0}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#B3261E;color:#fff;font-weight:700;margin-right:6px;vertical-align:-0.15em}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1>病歷快速開啟</h1>
+<p>瀏覽器擴充功能：選院區、輸入病歷號、按 Enter，直接開啟該病人的電子病歷，不用一層一層點進去。</p>
+<p class="meta">版本 1.1.0 · 2027-01-01 上架 · 高醫、岡山、小港、旗津 · Chrome／Edge</p>
+<a id="download" class="download" href="kmuh-emr-launcher.zip?v=1.1.0">下載擴充功能 ZIP（1.1.0）</a>
+<p class="note">只是代替手動點選，<b>看得到哪些病歷仍由你登入的帳號權限決定</b>，查閱紀錄也照常記在你的帳號。請只開啟業務上需要的病歷。</p>
+<section class="card">
+<h2>第一次安裝</h2>
+<ol>
+<li>下載 ZIP，解壓到固定資料夾，之後保留該資料夾。</li>
+<li>網址列輸入 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>），開啟「開發人員模式」。</li>
+<li>點「載入未封裝項目」，選擇解壓後的 <code>kmuh-emr-launcher</code> 資料夾（裡面有 <code>manifest.json</code>）。</li>
+</ol>
+</section>
+<section class="card">
+<h2>使用方式</h2>
+<ol>
+<li>先在同一個瀏覽器登入要查的院區系統。</li>
+<li>按工具列圖示，或按快捷鍵 <code>Alt+E</code>。</li>
+<li>第一次使用時，展開「設定：職編」填自己的職編。</li>
+<li>選院區、輸入病歷號、按 Enter。純數字不足 8 碼會自動在前面補 0。</li>
+</ol>
+<p>開錯院區、沒登入或查無此病歷號時，小視窗會顯示原因。快捷鍵被其他程式占用時，可在 <code>chrome://extensions/shortcuts</code> 更改。</p>
+</section>
+<section class="card">
+<h2>資料處理</h2>
+<ul>
+<li>病歷號不儲存，關掉小視窗就沒有了。</li>
+<li>職編只存在這台電腦的瀏覽器裡，查詢時送給院內系統。共用電腦用完請清掉職編。</li>
+<li>只連上面四個院區的院內網站，不連其他網路。</li>
+</ul>
+</section>
+<footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
+</main>
+<script>
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/kmuh-emr-launcher/kmuh-emr-launcher-1.1.0.zip";
+</script>
+</body>
+</html>

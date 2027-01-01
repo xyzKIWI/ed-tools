@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickOCR 螢幕文字辨識與截圖 — 下載與使用</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #dde4e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#edf2f0}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#B3261E;color:#fff;font-weight:700;margin-right:6px;vertical-align:-0.15em}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1>QuickOCR 螢幕文字辨識與截圖</h1>
+<p>Windows 小程式：用滑鼠框住螢幕上選不起來的字（影像報告、掃描檔、遠端桌面），文字直接進剪貼簿，到病歷按 <code>Ctrl+V</code> 貼上。也能截圖、捲動長截圖、塗黑個資。</p>
+<p class="meta">版本 1.6 · Windows 10／11 · 免安裝、免系統管理員權限 · 約 27 MB</p>
+<a id="download" class="download" href="https://github.com/xyzKIWI/quick-ocr-win/releases/latest/download/QuickOCR.zip">下載 ZIP（GitHub）</a>
+<p class="note"><b>辨識會有錯字，貼上後請自己看過再存病歷</b>，特別是劑量、檢驗數值與左右側。</p>
+<section class="card">
+<h2>使用方式</h2>
+<ol>
+<li>下載 ZIP 並<b>完整解壓縮</b>，<code>ocr_model</code> 資料夾要和 <code>QuickOCR.exe</code> 放在一起。</li>
+<li>執行 <code>QuickOCR.exe</code>，右下角會出現藍色「Aa」圖示。</li>
+<li>按快捷鍵，拖曳框住文字，放開後到病歷按 <code>Ctrl+V</code>。</li>
+</ol>
+<table>
+<tr><th>快捷鍵</th><th>功能</th></tr>
+<tr><td><code>Alt+Shift+1</code></td><td>辨識，保留換行（檢驗數值、表格）</td></tr>
+<tr><td><code>Alt+Shift+2</code></td><td>辨識，合成一行（整段文字）</td></tr>
+<tr><td><code>Alt+Shift+3</code>／<code>4</code></td><td>累加模式開關／清空累加內容</td></tr>
+<tr><td><code>Alt+Shift+5</code></td><td>截圖並開啟編輯視窗</td></tr>
+<tr><td><code>Alt+Shift+6</code></td><td>捲動長截圖</td></tr>
+</table>
+<p>數字用鍵盤上排的。在圖示按右鍵可以更改快捷鍵。</p>
+</section>
+<section class="card">
+<h2>資料處理</h2>
+<ul>
+<li>全部在這台電腦辨識，程式沒有網路功能。</li>
+<li>不自動存截圖，紀錄檔只記錯誤訊息，不記辨識到的文字。</li>
+<li>複製的內容會標記不進 Win+V 剪貼簿記錄、不同步到雲端；其他廠牌的剪貼簿工具不一定遵守。</li>
+<li>要遮姓名或病歷號，請用編輯視窗的<b>塗黑</b>（<code>B</code>），不要用馬賽克。</li>
+</ul>
+</section>
+<section class="card">
+<h2>注意事項</h2>
+<ul>
+<li>遠端桌面全螢幕時快捷鍵可能沒反應，改成雙擊右下角圖示，或把遠端桌面改成視窗模式。</li>
+<li>程式沒有數位簽章，Windows 或防毒可能跳出警告；請依院內資訊安全規範使用。</li>
+<li>第一次啟動後，可在圖示按右鍵選「辨識語言檢查」，確認高精度引擎已載入。</li>
+</ul>
+</section>
+<section class="card gh">
+<h2>GitHub 原始碼與完整說明</h2>
+<ul>
+<li><a href="https://github.com/xyzKIWI/quick-ocr-win">GitHub 專案頁（原始碼）</a></li>
+<li><a href="https://github.com/xyzKIWI/quick-ocr-win/releases/latest">最新版本與更新紀錄（Releases）</a></li>
+<li><a href="https://github.com/xyzKIWI/quick-ocr-win#readme">完整說明（README）</a></li>
+</ul>
+</section>
+<footer>急診臨床小工具 · Windows 工具下載與使用</footer>
+</main>
+</body>
+</html>

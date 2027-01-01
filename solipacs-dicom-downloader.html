@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PACS 影像下載 — 下載與使用</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#243a43;background:#f6f4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 22px 40px}a{color:#176b67}h1{font-size:28px;line-height:1.3;margin:18px 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.meta{color:#67777b;font-size:14px}.download{display:inline-block;background:#176b67;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0 8px}.card{background:white;border:1px solid #dde4e2;border-radius:12px;padding:20px 24px;margin:18px 0}li{padding-left:4px;margin:8px 0}ol,ul{padding-left:22px}code{font-family:Consolas,monospace;background:#edf2f0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.note{border-left:3px solid #caa95f;padding:10px 14px;background:#fff6df;border-radius:4px;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #dde4e2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#edf2f0}footer{font-size:13px;color:#738185;margin-top:24px}.back{display:inline-flex;align-items:center;min-height:44px}.mark{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:5px;background:#B3261E;color:#fff;font-weight:700;margin-right:6px;vertical-align:-0.15em}@media(max-width:480px){main{padding:18px 16px 28px}h1{font-size:25px}.card{padding:16px}li{margin:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#work-tools">← 回上班小工具</a>
+<h1>PACS 影像下載（SoliPACS）</h1>
+<p>瀏覽器擴充功能：在 SoliPACS 網頁選好影像序列，一次下載成 ZIP 或存進資料夾，不必一張一張另存。用於病例整理、教學與簡報。</p>
+<p class="meta">版本 1.1.0 · 2027-01-01 上架 · Chrome／Edge · 只支援 SoliPACS 網頁版</p>
+<a id="download" class="download" href="solipacs-dicom-downloader.zip?v=1.1.0">下載擴充功能 ZIP（1.1.0）</a>
+<p class="note"><b>影像本身可能印有姓名、病歷號或檢查日期</b>（超音波、翻拍與二次擷取影像特別常見），工具不會塗掉畫面上的字。離開院內電腦前，請逐張看過並遮掉；研究用途依 IRB 核准範圍使用。</p>
+<section class="card">
+<h2>第一次安裝</h2>
+<ol>
+<li>下載 ZIP，解壓到固定資料夾，之後保留該資料夾。</li>
+<li>網址列輸入 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>），開啟「開發人員模式」。</li>
+<li>點「載入未封裝項目」，選擇解壓後的 <code>solipacs-dicom-downloader</code> 資料夾（裡面有 <code>manifest.json</code>）。</li>
+</ol>
+</section>
+<section class="card">
+<h2>使用方式</h2>
+<ol>
+<li>在 SoliPACS 網頁開啟要下載的檢查。</li>
+<li>按工具列圖示，右側會打開面板並列出影像序列。</li>
+<li>勾選需要的序列。格式用預設的「JPEG 影像序列」，「嚴格去識別化」保持勾選。</li>
+<li>按「下載單一 ZIP」或「存成本地資料夾」。</li>
+</ol>
+</section>
+<section class="card">
+<h2>兩種格式怎麼選</h2>
+<table>
+<tr><th>格式</th><th>說明</th></tr>
+<tr><td>JPEG 影像序列（預設）</td><td>一般圖片，檔案小，可直接放進簡報，不含 DICOM 檔頭的個資欄位。</td></tr>
+<tr><td>原始 DICOM</td><td>有些 SoliPACS 主機送出的是廠商專用編碼，一般看圖軟體打不開，也無法清除個資；偵測到時會出現警告，請改用 JPEG。</td></tr>
+</table>
+<p>沒勾「嚴格去識別化」時，資料夾名稱會含病歷號。</p>
+</section>
+<section class="card">
+<h2>雲端上傳預設關閉</h2>
+<p>這個版本沒有內建任何人的雲端設定。要上傳到自己的 Google 雲端硬碟，必須自行架設 Apps Script 並在「自訂雲端設定」填入，做法見 <a href="https://github.com/xyzKIWI/solipacs-dicom-downloader#readme">GitHub 說明</a>。病人影像能不能放上雲端，請先依院內規定確認。</p>
+</section>
+<footer>急診臨床小工具 · Chrome 擴充功能下載與安裝</footer>
+</main>
+<script>
+if(location.hostname.endsWith("github.io"))document.getElementById("download").href="releases/solipacs-dicom-downloader/solipacs-dicom-downloader-1.1.0.zip";
+</script>
+</body>
+</html>
