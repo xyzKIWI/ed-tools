@@ -502,9 +502,6 @@
     }
   });
 
-  // 若邊緣代理（如 Cloudflare Worker）也注入了相同區塊，只保留第一份避免重複
-  document.querySelectorAll('#research-tools').forEach((el, i) => { if (i > 0) el.remove(); });
-
   // 搜尋
   const norm = s => s.normalize('NFKC').toLowerCase().replace(/[\s\-–—_\/／\\()（）\[\]{}'’‘"“”.,，、:：;；·・｜|+&]/g, '');
   const q = document.getElementById('q');
