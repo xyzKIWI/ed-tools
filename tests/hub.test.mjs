@@ -15,11 +15,16 @@ const html = read("index.html");
 const worker = read("worker/worker.js");
 const KIWI = "https://er.kiwi-ai.uk/";
 const SITE = "https://xyzkiwi.github.io/ed-tools/";
+// 僅存在於 er.kiwi-ai.uk 邊緣服務（需密碼登入、無 GitHub Pages 鏡像）的連結
+const ER_ONLY = new Set([
+  "https://er.kiwi-ai.uk/audit/",
+  "https://er.kiwi-ai.uk/audit/rules",
+]);
 const GH = Object.fromEntries(
   [.../const GH = \{([\s\S]*?)\n  \};/.exec(html)[1].matchAll(/"([^"]+)": "([^"]+)"/g)].map(m => [m[1], m[2]]),
 );
 const hrefs = [...html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, "&"));
-const cards = [...new Set(hrefs.filter(h => h.startsWith(KIWI)))];
+const cards = [...new Set(hrefs.filter(h => h.startsWith(KIWI) && !ER_ONLY.has(h)))];
 
 test("每個 er.kiwi-ai.uk 卡片連結在 GH 表都有對應，GH 表也沒有多餘項目", () => {
   assert.ok(cards.length > 10);

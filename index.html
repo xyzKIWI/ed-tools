@@ -424,6 +424,22 @@
       <!-- gh-only:end -->
     </div>
   </section>
+  <section class="sec" data-sec id="research-tools">
+    <h2>臨床／AI 研究<small>需密碼登入，連結至 er.kiwi-ai.uk</small></h2>
+    <div class="rows">
+      <div class="row item dl" data-kw="待床 醫囑 病歷 抽查 主抽查 補充抽查 60 岡山 研究 臨床 AI 規則 匯出 Excel CSV audit boarding">
+        <div class="txt">
+          <span class="name">待床醫囑病歷抽查</span>
+          <span class="desc">岡山待床研究抽查表單（內含主抽查 60 份與補充抽查分頁、v0.6 規則說明、雲端自動存檔與 CSV／Excel 匯出）。</span>
+          <span class="meta">v0.6（2027-01-02）｜需密碼登入</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://er.kiwi-ai.uk/audit/">開啟表單</a>
+          <a class="btn ghost" href="https://er.kiwi-ai.uk/audit/rules">抽查規則</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
@@ -432,7 +448,7 @@
     劑量與診斷碼請以原始資料來源為準，使用前請自行核對；作者不對使用結果負責。
   </div>
   <p>外部資源：<a href="https://highker21.github.io/">highker21 工具與教學總站</a>（上方三個外部工具之外的完整清單：GLP-1、InBody、甲狀腺、教學投影片等）</p>
-  <p>最後更新：2027-01-01｜<a href="https://github.com/xyzKIWI/ed-tools">GitHub</a></p>
+  <p>最後更新：2027-01-02｜<a href="https://github.com/xyzKIWI/ed-tools">GitHub</a></p>
 </footer>
 
 <script>
@@ -485,6 +501,9 @@
       el.querySelector('.meta').appendChild(s);
     }
   });
+
+  // 若邊緣代理（如 Cloudflare Worker）也注入了相同區塊，只保留第一份避免重複
+  document.querySelectorAll('#research-tools').forEach((el, i) => { if (i > 0) el.remove(); });
 
   // 搜尋
   const norm = s => s.normalize('NFKC').toLowerCase().replace(/[\s\-–—_\/／\\()（）\[\]{}'’‘"“”.,，、:：;；·・｜|+&]/g, '');
